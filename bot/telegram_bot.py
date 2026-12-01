@@ -11,6 +11,7 @@ no necesita puertos de entrada abiertos ni HTTPS.
 
 import logging
 import os
+import signal
 import sqlite3
 from datetime import datetime, timezone
 from pathlib import Path
@@ -173,7 +174,9 @@ async def noop(update: Update, context: ContextTypes.DEFAULT_TYPE):
 def main():
     if not TOKEN:
         # Sin token (p. ej. quien clona el repo sin bot propio) el resto del sistema sigue funcionando.
+        # Se queda en espera (en vez de salir) para que Docker no lo reinicie en bucle.
         log.warning("Falta TELEGRAM_BOT_TOKEN (copia bot/.env.example a bot/.env). Bot desactivado.")
+        signal.pause()
         return
     app =Application.builder().token(TOKEN).build()
     app.add_handler(CommandHandler("start", start))

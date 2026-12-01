@@ -61,7 +61,7 @@ En CPU cada respuesta tarda entre 30 y 60 segundos; la primera es más lenta por
 | `ollama/` | 5. Servicio del modelo | `Modelfile` (plantilla ChatML, prompt y parámetros) e imagen Docker |
 | `api/` | 6. RAG + API | `rag.py` (búsqueda BM25 con SQLite FTS5), `agent.py` (arma el prompt y llama al modelo) y `main.py` (FastAPI) |
 | `bot/` | 7. Interfaz | `telegram_bot.py`: memoria de 1 intercambio, `/nuevo`, votos guardados en SQLite |
-| `deploy/` | Producción | Scripts y servicios systemd del despliegue actual en AWS EC2 (sin Docker) |
+| `deploy/` | Producción | Cómo está desplegado en AWS EC2 (el mismo Docker Compose) |
 
 ---
 
