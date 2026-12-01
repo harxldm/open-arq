@@ -1,0 +1,226 @@
+{
+  "filename": "Estilos_Patrones_Diseno_Arquitectonico-1.pdf",
+  "type": "pdf",
+  "pages": [
+    {
+      "page_num": 1,
+      "text": "Estilos, patrones y\ndiseño arquitectónico\nLayered · Client-Server · Pipe-and-Filter · MVC\nMonolito · monolito modular · microservicios\nArquitectura de Software - CT10073 - Ingeniería de Sistemas y Computación\nARQUITECTURA DE SOFTWARE - CT10073 - UNIDAD 1-INGENIERA SOLANGIE GARAVITO",
+      "table_text": "\nEstilos, patrones y\ndiseño arquitectónico\nLayered · Client-Server · Pipe-and-Filter · MVC\nMonolito · monolito modular · microservicios\nArquitectura de Software - CT10073 - Ingeniería de Sistemas y Computación\nARQUITECTURA DE SOFTWARE - CT10073 - UNIDAD 1-INGENIERA SOLANGIE GARAVITO\n"
+    },
+    {
+      "page_num": 2,
+      "text": "Lo que el estudiante podrá explicar\nReconocer Diferenciar Seleccionar\nIdentificar elementos, relaciones y Explicar con claridad qué aporta Comparar monolito, monolito\nreglas que caracterizan cada estilo un estilo, qué aporta un patrón y modular y microservicios según\narquitectónico. por qué las fuentes pueden usar necesidades reales, costos y\nambos términos de forma similar. capacidad del equipo.\nIDEA CLAVE El objetivo no es memorizar nombres. Es poder explicar la organización y justificar una decisión.\n2\nARQUITECTURA DE SOFTWARE - CT10073 - UNIDAD 1-INGENIERA SOLANGIE GARAVITO",
+      "table_text": "\nReconocer\nIdentificar elementos, relaciones y\nreglas que caracterizan cada estilo\narquitectónico.\n\nDiferenciar\nExplicar con claridad qué aporta\nun estilo, qué aporta un patrón y\npor qué las fuentes pueden usar\nambos términos de forma similar.\n\nSeleccionar\nComparar monolito, monolito\nmodular y microservicios según\nnecesidades reales, costos y\ncapacidad del equipo.\n"
+    },
+    {
+      "page_num": 3,
+      "text": "Una misma función admite organizaciones diferentes\nEjemplo breve: una plataforma calcula el valor de una matrícula\nOpción A: cálculo concentrado Opción B: responsabilidades separadas\nUn componente recibe la solicitud, consulta la Una parte coordina la solicitud, otra aplica las\ninformación y calcula el valor. El recorrido es reglas académicas y otra obtiene los datos. El\ncorto, pero ese componente acumula varias recorrido tiene más pasos, pero cada\nresponsabilidades. responsabilidad queda localizada.\nIDEA CLAVE La función puede ser igual para el usuario y, aun así, la arquitectura puede ser distinta.\n3\nARQUITECTURA DE SOFTWARE - CT10073 - UNIDAD 1-INGENIERA SOLANGIE GARAVITO",
+      "table_text": " | Opción A: cálculo concentrado\nUn componente recibe la solicitud, consulta la\ninformación y calcula el valor. El recorrido es\ncorto, pero ese componente acumula varias\nresponsabilidades.\n | Opción B: responsabilidades separadas\nUna parte coordina la solicitud, otra aplica las\nreglas académicas y otra obtiene los datos. El\nrecorrido tiene más pasos, pero cada\nresponsabilidad queda localizada.\n"
+    },
+    {
+      "page_num": 4,
+      "text": "Arquitectura de software\nLa arquitectura describe las partes relevantes de un sistema, cómo se relacionan y las\nreglas que deben conservarse durante su evolución.\nPartes Relaciones Reglas\nComponentes con Formas de colaboración: llamadas, Restricciones que protegen la\nresponsabilidades identificables: organización: quién puede conocer a\nsolicitudes por red, eventos, flujos de\ncapas, clientes, servidores, módulos, quién, quién decide y qué\ndatos o acceso a información.\nfiltros o servicios. dependencias se permiten.\nIDEA CLAVE Un diagrama de cajas sin responsabilidades ni reglas todavía no explica una arquitectura.\n4\nARQUITECTURA DE SOFTWARE - CT10073 - UNIDAD 1-INGENIERA SOLANGIE GARAVITO",
+      "table_text": "\nPartes\nComponentes con\nresponsabilidades identificables:\ncapas, clientes, servidores, módulos,\nfiltros o servicios.\n\nRelaciones\nFormas de colaboración: llamadas,\nsolicitudes por red, eventos, flujos de\ndatos o acceso a información.\n\nReglas\nRestricciones que protegen la\norganización: quién puede conocer a\nquién, quién decide y qué\ndependencias se permiten.\n"
+    },
+    {
+      "page_num": 5,
+      "text": "Diseño arquitectónico\nDiseñar la arquitectura significa convertir necesidades y restricciones en decisiones de\norganización que puedan justificarse.\nNecesidades Partes y\nResponsabilidades Consecuencias\ny restricciones relaciones\nEl proceso se revisa cuando aparecen nuevas restricciones o consecuencias no aceptables.\nIDEA CLAVE El nombre de un estilo orienta el diseño, pero no reemplaza las decisiones concretas del sistema.\n5\nARQUITECTURA DE SOFTWARE - CT10073 - UNIDAD 1-INGENIERA SOLANGIE GARAVITO",
+      "table_text": ""
+    },
+    {
+      "page_num": 6,
+      "text": "Toda decisión cambia más de una propiedad\nSeparar componentes Mantenerlos juntos\nPuede facilitar cambios y pruebas, pero introduce Reduce comunicaciones y simplifica operaciones,\ncontratos, coordinación y más puntos donde una pero puede aumentar el impacto de un cambio y\nsolicitud puede fallar. limitar la evolución independiente.\nLa pregunta arquitectónica es qué combinación de beneficios y costos resulta aceptable en este contexto.\nCOMPENSACIONES En arquitectura no existe una alternativa superior para todos los sistemas.\n6\nARQUITECTURA DE SOFTWARE - CT10073 - UNIDAD 1-INGENIERA SOLANGIE GARAVITO",
+      "table_text": " | Separar componentes\nPuede facilitar cambios y pruebas, pero introduce\ncontratos, coordinación y más puntos donde una\nsolicitud puede fallar.\n | Mantenerlos juntos\nReduce comunicaciones y simplifica operaciones,\npero puede aumentar el impacto de un cambio y\nlimitar la evolución independiente.\n"
+    },
+    {
+      "page_num": 7,
+      "text": "El conocimiento reutilizable aparece cuando un problema se repite\nProblema Organización Consecuencias Aplicación\nrecurrente probada conocidas adaptada\nEjemplo\nMuchos sistemas necesitan separar la interfaz de las reglas y del acceso a datos. La organización en capas\nconserva ese conocimiento, pero cada sistema decide cuántas capas necesita y qué dependencias permite.\nIDEA CLAVE Reutilizar conocimiento no significa copiar una solución terminada.\n7\nARQUITECTURA DE SOFTWARE - CT10073 - UNIDAD 1-INGENIERA SOLANGIE GARAVITO",
+      "table_text": " | Ejemplo\nMuchos sistemas necesitan separar la interfaz de las reglas y del acceso a datos. La organización en capas\nconserva ese conocimiento, pero cada sistema decide cuántas capas necesita y qué dependencias permite.\n"
+    },
+    {
+      "page_num": 8,
+      "text": "Estilo arquitectónico\nUn estilo describe una familia de arquitecturas mediante tipos de elementos, formas de\ninteracción y restricciones sobre cómo pueden combinarse.\nVocabulario Interacción Restricciones\nNombra las clases de partes que Explica cómo colaboran las partes. Establece reglas que conservan la\npueden aparecer. En capas: En cliente-servidor: el cliente forma. En tuberías y filtros: cada etapa\npresentación, aplicación, dominio y solicita una capacidad y el servidor recibe y entrega datos mediante\nacceso a datos. responde. contratos compatibles.\nIDEA CLAVE Reconocer un estilo exige identificar sus elementos, sus interacciones y sus reglas.\n8\nARQUITECTURA DE SOFTWARE - CT10073 - UNIDAD 1-INGENIERA SOLANGIE GARAVITO",
+      "table_text": "\nVocabulario\nNombra las clases de partes que\npueden aparecer. En capas:\npresentación, aplicación, dominio y\nacceso a datos.\n\nInteracción\nExplica cómo colaboran las partes.\nEn cliente-servidor: el cliente\nsolicita una capacidad y el servidor\nresponde.\n\nRestricciones\nEstablece reglas que conservan la\nforma. En tuberías y filtros: cada etapa\nrecibe y entrega datos mediante\ncontratos compatibles.\n"
+    },
+    {
+      "page_num": 9,
+      "text": "Patrón arquitectónico\nUn patrón documenta una organización reutilizable para un problema arquitectónico\nrecurrente dentro de un contexto y hace visibles sus consecuencias.\nProblema Contexto Solución Consecuencias\nQué dificultad aparece En qué condiciones surge Qué responsabilidades, Qué mejora, qué costo\nrepetidamente. y qué restricciones partes y relaciones introduce y qué riesgos\nexisten. propone. permanecen.\nIDEA CLAVE Un patrón ayuda a razonar. No funciona como receta ni sustituye la arquitectura concreta.\n9\nARQUITECTURA DE SOFTWARE - CT10073 - UNIDAD 1-INGENIERA SOLANGIE GARAVITO",
+      "table_text": "\nProblema\nQué dificultad aparece\nrepetidamente.\n\nContexto\nEn qué condiciones surge\ny qué restricciones\nexisten.\n\nSolución\nQué responsabilidades,\npartes y relaciones\npropone.\n\nConsecuencias\nQué mejora, qué costo\nintroduce y qué riesgos\npermanecen.\n"
+    },
+    {
+      "page_num": 10,
+      "text": "Estilo y patrón: una frontera útil, pero no universal\nPregunta Estilo arquitectónico Patrón arquitectónico\nQué permite describir La forma general de una familia de arquitecturas Una solución recurrente en un contexto\nEn qué se concentra Elementos, interacciones y restricciones Problema, contexto, solución y consecuencias\nQué no representa La arquitectura completa de un sistema Una recetao implementaciónterminada\nIDEA CLAVE La etiqueta importa menos que explicar con precisión la organización, el problema y las consecuencias.\n10\nARQUITECTURA DE SOFTWARE - CT10073 - UNIDAD 1-INGENIERA SOLANGIE GARAVITO",
+      "table_text": "Pregunta | Estilo arquitectónico | Patrón arquitectónico\nQué permite describir | La forma general de una familia de arquitecturas | Una solución recurrente en un contexto\nEn qué se concentra | Elementos, interacciones y restricciones | Problema, contexto, solución y consecuencias\nQué no representa | La arquitectura completa de un sistema | Una recetao implementaciónterminada\n"
+    },
+    {
+      "page_num": 11,
+      "text": "Una arquitectura puede combinar varios estilos y patrones\nSistema de biblioteca\nCliente-servidor Tuberías y\nfiltros\nServidor Proceso de\nCliente web\norganizado en capas importación\nMVC puede organizar la interfaz del cliente. El patrón no tiene que describir todo el sistema.\nIDEA CLAVE Los estilos y patrones se combinan cuando cada uno responde a una parte diferente del problema.\n11\nARQUITECTURA DE SOFTWARE - CT10073 - UNIDAD 1-INGENIERA SOLANGIE GARAVITO",
+      "table_text": ""
+    },
+    {
+      "page_num": 12,
+      "text": "11\nARQUITECTURA DE SOFTWARE - CT10073 - UNIDAD 1-INGENIERA SOLANGIE GARAVITO",
+      "table_text": ""
+    },
+    {
+      "page_num": 13,
+      "text": "01\nEstilos Arquitectónicos\nCada estilo se estudiará desde el problema que intenta ordenar, su\nestructura, sus reglas y las consecuencias que introduce.\n13\nARQUITECTURA DE SOFTWARE - CT10073 - UNIDAD 1-INGENIERA SOLANGIE GARAVITO",
+      "table_text": "01 | Estilos Arquitectónicos\nCada estilo se estudiará desde el problema que intenta ordenar, su\nestructura, sus reglas y las consecuencias que introduce.\n13\nARQUITECTURA DE SOFTWARE - CT10073 - UNIDAD 1-INGENIERA SOLANGIE GARAVITO\n"
+    },
+    {
+      "page_num": 14,
+      "text": "Capas: responsabilidades técnicas que cambian por razones distintas\nEjemplo: inscripciónacadémica\nEl problema La necesidad\nLa pantalla, las reglas académicas y el acceso a Separar responsabilidades técnicas para que\ndatos quedan mezclados. Un cambio visual puede cada grupo de decisiones tenga una frontera\nafectar validaciones, consultas y pruebas que no reconocible y una dirección de dependencia\ndeberían depender de la interfaz. controlada.\nIDEA CLAVE Capas intenta localizar cambios y limitar dependencias entre responsabilidades técnicas.\n14\nARQUITECTURA DE SOFTWARE - CT10073 - UNIDAD 1-INGENIERA SOLANGIE GARAVITO",
+      "table_text": " | El problema\nLa pantalla, las reglas académicas y el acceso a\ndatos quedan mezclados. Un cambio visual puede\nafectar validaciones, consultas y pruebas que no\ndeberían depender de la interfaz.\n | La necesidad\nSeparar responsabilidades técnicas para que\ncada grupo de decisiones tenga una frontera\nreconocible y una dirección de dependencia\ncontrolada.\n"
+    },
+    {
+      "page_num": 15,
+      "text": "Capas: elementos, relación y regla principal\nPresentación\nELEMENTOS RELACIÓN\ninteracción con el usuario\nCapas con Una capa solicita\nresponsabilidades\ncapacidades a otra.\ndistintas. Aplicación\ncoordina el caso de uso\nDominio\naplica reglas académicas REGLA\nLa interfaz no decide\nreglas ni consulta\nAcceso a datos\ndirectamente los datos.\nconsulta y persiste\nIDEA CLAVE La separación existe solamente si las dependencias respetan las fronteras.\n15\nARQUITECTURA DE SOFTWARE - CT10073 - UNIDAD 1-INGENIERA SOLANGIE GARAVITO",
+      "table_text": ""
+    },
+    {
+      "page_num": 16,
+      "text": "Una inscripción atraviesa varias capas\n1. Capturar 2. Coordinar 3. Validar 4. Guardar 5. Mostrar\nsolicitud inscripción prerrequisitos resultado confirmación\nQué permite observar el recorrido\nCada paso tiene un responsable. Si cambia la regla de prerrequisitos, la modificación debe concentrarse\nen el dominio. La presentación conserva su tarea: capturar y mostrar información.\nIDEA CLAVE Una solicitud puede cruzar varias capas sin que todas conozcan todos los detalles.\n16\nARQUITECTURA DE SOFTWARE - CT10073 - UNIDAD 1-INGENIERA SOLANGIE GARAVITO",
+      "table_text": " | Qué permite observar el recorrido\nCada paso tiene un responsable. Si cambia la regla de prerrequisitos, la modificación debe concentrarse\nen el dominio. La presentación conserva su tarea: capturar y mostrar información.\n"
+    },
+    {
+      "page_num": 17,
+      "text": "Capas lógicas y niveles físicos responden preguntas diferentes\nCapa lógica Nivel físico\nAgrupa responsabilidades dentro del diseño. Indica dónde se ejecuta una parte. Navegador,\nPresentación, aplicación y dominio pueden servidor de aplicaciones y servidor de base de\nestar dentro del mismo programa y desplegarse datos son ubicaciones o procesos distintos.\njuntas.\nIDEA CLAVE Separar el código en capas no obliga a desplegar cada capa por separado.\n17\nARQUITECTURA DE SOFTWARE - CT10073 - UNIDAD 1-INGENIERA SOLANGIE GARAVITO",
+      "table_text": " | Capa lógica\nAgrupa responsabilidades dentro del diseño.\nPresentación, aplicación y dominio pueden\nestar dentro del mismo programa y desplegarse\njuntas.\n | Nivel físico\nIndica dónde se ejecuta una parte. Navegador,\nservidor de aplicaciones y servidor de base de\ndatos son ubicaciones o procesos distintos.\n"
+    },
+    {
+      "page_num": 18,
+      "text": "Las capas localizan cambios, pero una función cruza varias fronteras\nCuando aporta Costo inevitable Se deteriora cuando\nLas responsabilidades técnicas Una función atraviesa varias Las capas solo reenvían\ncambian por razones diferentes capas. El equipo mantiene llamadas, todas acceden a la\ny el equipo necesita impedir contratos y acepta más pasos base de datos o las reglas\nque la interfaz o los datos para proteger las aparecen duplicadas en varios\nconcentren reglas del negocio. responsabilidades que niveles.\nconsidera importantes.\nIDEA CLAVE El valor proviene de las fronteras que protegen cambios, no de acumular niveles.\n18\nARQUITECTURA DE SOFTWARE - CT10073 - UNIDAD 1-INGENIERA SOLANGIE GARAVITO",
+      "table_text": " | Cuando aporta\nLas responsabilidades técnicas\ncambian por razones diferentes\ny el equipo necesita impedir\nque la interfaz o los datos\nconcentren reglas del negocio.\n | Costo inevitable\nUna función atraviesa varias\ncapas. El equipo mantiene\ncontratos y acepta más pasos\npara proteger las\nresponsabilidades que\nconsidera importantes.\n | Se deteriora cuando\nLas capas solo reenvían\nllamadas, todas acceden a la\nbase de datos o las reglas\naparecen duplicadas en varios\nniveles.\n"
+    },
+    {
+      "page_num": 19,
+      "text": "Resumen Layered (Capas)\nARQUITECTURA DE SOFTWARE - CT10073 - UNIDAD 1-INGENIERA SOLANGIE GARAVITO",
+      "table_text": ""
+    },
+    {
+      "page_num": 20,
+      "text": "Cliente-servidor: varios consumidores necesitan una capacidad\ncompartida\nEjemplo: sistemade biblioteca\nEl problema La necesidad\nEl portal de estudiantes y el puesto del Publicar capacidades compartidas en un servidor\nbibliotecario duplican búsqueda, préstamos y y permitir que varios clientes las soliciten\nvalidaciones. Cada aplicación mantiene su propia mediante un contrato conocido.\nversión de las reglas.\nIDEA CLAVE Cliente-servidor distribuye responsabilidades entre quien solicita y quien presta una capacidad.\n20\nARQUITECTURA DE SOFTWARE - CT10073 - UNIDAD 1-INGENIERA SOLANGIE GARAVITO",
+      "table_text": " | El problema\nEl portal de estudiantes y el puesto del\nbibliotecario duplican búsqueda, préstamos y\nvalidaciones. Cada aplicación mantiene su propia\nversión de las reglas.\n | La necesidad\nPublicar capacidades compartidas en un servidor\ny permitir que varios clientes las soliciten\nmediante un contrato conocido.\n"
+    },
+    {
+      "page_num": 21,
+      "text": "Cliente-servidor: roles separados mediante un contrato\nPortal de estudiantes\ncliente\nServidor de biblioteca Catálogo y\nbúsqueda y préstamos préstamos\nPuesto del bibliotecario\ncliente\nRESTRICCIÓN\nLos clientes usan el contrato\npublicado y no acceden a los datos\ninternos del servidor.\nIDEA CLAVE El servidor oculta su organización interna y los clientes dependen del contrato.\n21\nARQUITECTURA DE SOFTWARE - CT10073 - UNIDAD 1-INGENIERA SOLANGIE GARAVITO",
+      "table_text": ""
+    },
+    {
+      "page_num": 22,
+      "text": "Una solicitud remota introduce fallos que no existen en una llamada\nlocal\nCliente Red Servidor Cliente\nenvía solicitud transporta procesa recibe respuesta\nPreguntas que ahora forman parte del diseño\n¿Qué ocurre si la red tarda? ¿Cómo evita el servidor procesar dos veces un reintento? ¿Qué muestra el cliente\ncuando el servidor no responde?\nIDEA CLAVE La comunicación por red aporta distribución, pero añade latencia e indisponibilidad parcial.\n22\nARQUITECTURA DE SOFTWARE - CT10073 - UNIDAD 1-INGENIERA SOLANGIE GARAVITO",
+      "table_text": " | Preguntas que ahora forman parte del diseño\n¿Qué ocurre si la red tarda? ¿Cómo evita el servidor procesar dos veces un reintento? ¿Qué muestra el cliente\ncuando el servidor no responde?\n"
+    },
+    {
+      "page_num": 23,
+      "text": "El cliente puede concentrar más o menos responsabilidad\nCliente delgado Cliente con mayor lógica\nPresenta información y delega la mayor parte de Ejecuta validaciones o procesamiento local.\nlas reglas al servidor. Facilita actualizar la lógica Puede responder mejor sin conexión, pero\ncentral, pero depende más de la conectividad. aumenta el trabajo de distribuir y actualizar\nversiones.\nIDEA CLAVE Cliente-servidor define roles; el diseño todavía decide cuánto trabajo asume cada lado.\n23 ARQUITECTURA DE SOFTWARE · UNIDAD 2 · CORTE 1\nARQUITECTURA DE SOFTWARE - CT10073 - UNIDAD 1-INGENIERA SOLANGIE GARAVITO",
+      "table_text": " | Cliente delgado\nPresenta información y delega la mayor parte de\nlas reglas al servidor. Facilita actualizar la lógica\ncentral, pero depende más de la conectividad.\n | Cliente con mayor lógica\nEjecuta validaciones o procesamiento local.\nPuede responder mejor sin conexión, pero\naumenta el trabajo de distribuir y actualizar\nversiones.\n"
+    },
+    {
+      "page_num": 24,
+      "text": "Centralizar reglas reduce duplicación, pero convierte la red en parte\ndel sistema\nAporta cuando Exige resolver Se deteriora cuando\nVarios clientes necesitan Seguridad, disponibilidad, Los clientes conocen tablas\ncapacidades o datos versiones del contrato, internas, cada cambio rompe\ncompartidos y pueden usar un reintentos, capacidad del consumidores o el servidor\ncontrato estable. servidor y experiencia ante concentra toda la lógica sin\ndesconexiones. límites claros.\nIDEA CLAVE Compartir una capacidad puede justificar la red; la red nunca debe tratarse como si fuera local.\n24\nARQUITECTURA DE SOFTWARE - CT10073 - UNIDAD 1-INGENIERA SOLANGIE GARAVITO",
+      "table_text": " | Aporta cuando\nVarios clientes necesitan\ncapacidades o datos\ncompartidos y pueden usar un\ncontrato estable.\n | Exige resolver\nSeguridad, disponibilidad,\nversiones del contrato,\nreintentos, capacidad del\nservidor y experiencia ante\ndesconexiones.\n | Se deteriora cuando\nLos clientes conocen tablas\ninternas, cada cambio rompe\nconsumidores o el servidor\nconcentra toda la lógica sin\nlímites claros.\n"
+    },
+    {
+      "page_num": 25,
+      "text": "Resumen Cliente-servidor\nARQUITECTURA DE SOFTWARE - CT10073 - UNIDAD 1-INGENIERA SOLANGIE GARAVITO",
+      "table_text": ""
+    },
+    {
+      "page_num": 26,
+      "text": "Tuberías y filtros: un proceso extenso necesita etapas comprensibles\nEjemplo: importaciónde calificaciones\nEl problema La necesidad\nUna única función lee el archivo, valida Separar transformaciones sucesivas con entradas\nestudiantes, convierte notas, calcula resultados y y salidas conocidas para poder probar,\nguarda información. Cualquier cambio obliga a reemplazar y diagnosticar cada etapa.\ncomprender todo el proceso.\nIDEA CLAVE Tuberías y filtros organiza un flujo como una secuencia de transformaciones independientes.\n25\nARQUITECTURA DE SOFTWARE - CT10073 - UNIDAD 1-INGENIERA SOLANGIE GARAVITO",
+      "table_text": " | El problema\nUna única función lee el archivo, valida\nestudiantes, convierte notas, calcula resultados y\nguarda información. Cualquier cambio obliga a\ncomprender todo el proceso.\n | La necesidad\nSeparar transformaciones sucesivas con entradas\ny salidas conocidas para poder probar,\nreemplazar y diagnosticar cada etapa.\n"
+    },
+    {
+      "page_num": 27,
+      "text": "Tuberías y filtros: cada etapa recibe, transforma y entrega\nLeer Validar Convertir Calcular Guardar\nFiltros Tuberías Regla\nEjecutan una tarea específica y evitan Transportan el resultado de una La salida de un filtro debe ser compatible\ndepender de los detalles internos de con la entrada del siguiente.\notras etapas. etapa hacia la siguiente.\nIDEA CLAVE La independencia depende de contratos claros y de reducir estado compartido entre etapas.\n26\nARQUITECTURA DE SOFTWARE - CT10073 - UNIDAD 1-INGENIERA SOLANGIE GARAVITO",
+      "table_text": " | Filtros\nEjecutan una tarea específica y evitan\ndepender de los detalles internos de\notras etapas.\n | Tuberías\nTransportan el resultado de una\netapa hacia la siguiente.\n | Regla\nLa salida de un filtro debe ser compatible\ncon la entrada del siguiente.\n"
+    },
+    {
+      "page_num": 28,
+      "text": "Un registro inválido también necesita una ruta definida\nválido\nConvertir nota Guardar\nLeer registro Validar\nRegistrar rechazo\ninválido\nIDEA CLAVE El contrato debe explicar el dato esperado, el error posible y si el flujo continúa.\n27\nARQUITECTURA DE SOFTWARE - CT10073 - UNIDAD 1-INGENIERA SOLANGIE GARAVITO",
+      "table_text": ""
+    },
+    {
+      "page_num": 29,
+      "text": "Los filtros se recombinan cuando sus contratos son compatibles\nCambio localizado Costo del desacoplamiento\nSi la escala de calificación cambia, el filtro de El equipo define formatos intermedios, orden\nconversión puede reemplazarse sin modificar la de etapas, manejo de errores y posibles\nlectura ni el almacenamiento. mecanismos de almacenamiento temporal.\nIDEA CLAVE La reutilización aparece cuando cada filtro realiza una tarea coherente y conoce solo su contrato.\n28\nARQUITECTURA DE SOFTWARE - CT10073 - UNIDAD 1-INGENIERA SOLANGIE GARAVITO",
+      "table_text": " | Cambio localizado\nSi la escala de calificación cambia, el filtro de\nconversión puede reemplazarse sin modificar la\nlectura ni el almacenamiento.\n | Costo del desacoplamiento\nEl equipo define formatos intermedios, orden\nde etapas, manejo de errores y posibles\nmecanismos de almacenamiento temporal.\n"
+    },
+    {
+      "page_num": 30,
+      "text": "El estilo pierde valor cuando el proceso exige conversación\nconstante\nEncaja bien Encaja con dificultad Error frecuente\nProcesamiento por lotes, Interacciones donde el usuario Los filtros comparten estado\nimportaciones, compilación, cambia el rumbo continuamente oculto, se llaman entre sí o\ntransformación de documentos o cada etapa necesita consultar dependen de un orden que no\ny análisis de datos por etapas. el estado interno de todas las está documentado.\ndemás.\nIDEA CLAVE El problema debe parecerse a un flujo de transformaciones para que el estilo resulte natural.\n29\nARQUITECTURA DE SOFTWARE - CT10073 - UNIDAD 1-INGENIERA SOLANGIE GARAVITO",
+      "table_text": " | Encaja bien\nProcesamiento por lotes,\nimportaciones, compilación,\ntransformación de documentos\ny análisis de datos por etapas.\n | Encaja con dificultad\nInteracciones donde el usuario\ncambia el rumbo continuamente\no cada etapa necesita consultar\nel estado interno de todas las\ndemás.\n | Error frecuente\nLos filtros comparten estado\noculto, se llaman entre sí o\ndependen de un orden que no\nestá documentado.\n"
+    },
+    {
+      "page_num": 31,
+      "text": "Resumen Tuberías y filtros (Pipe and Filter)\nARQUITECTURA DE SOFTWARE - CT10073 - UNIDAD 1-INGENIERA SOLANGIE GARAVITO",
+      "table_text": ""
+    },
+    {
+      "page_num": 32,
+      "text": "02\nPatrones Arquitectónicos\n13\nARQUITECTURA DE SOFTWARE - CT10073 - UNIDAD 1-INGENIERA SOLANGIE GARAVITO",
+      "table_text": "02 | Patrones Arquitectónicos\n13\nARQUITECTURA DE SOFTWARE - CT10073 - UNIDAD 1-INGENIERA SOLANGIE GARAVITO\n"
+    },
+    {
+      "page_num": 33,
+      "text": "MVC: la interfaz cambia sin que deban cambiar las reglas\nEjemplo: aplicaciónde gestiónde tareas\nEl problema La necesidad\nLa pantalla valida prioridades, modifica el estado Separar el estado y sus reglas, la representación\ny decide cómo guardar una tarea. Cambiar de lista visual y la interpretación de las acciones del\na tablero obliga a tocar reglas que deberían usuario.\npermanecer estables.\nIDEA CLAVE MVC distribuye responsabilidades de interacción para proteger el modelo frente a cambios de interfaz.\n30\nARQUITECTURA DE SOFTWARE - CT10073 - UNIDAD 1-INGENIERA SOLANGIE GARAVITO",
+      "table_text": " | El problema\nLa pantalla valida prioridades, modifica el estado\ny decide cómo guardar una tarea. Cambiar de lista\na tablero obliga a tocar reglas que deberían\npermanecer estables.\n | La necesidad\nSeparar el estado y sus reglas, la representación\nvisual y la interpretación de las acciones del\nusuario.\n"
+    },
+    {
+      "page_num": 34,
+      "text": "MVC: modelo, vista y controlador tienen responsabilidades distintas\nPRECISIÓN\nREGLA Controlador\ninterpreta acciones\nEl modelo representa estado y\nLa vista no debe convertirse en\ncomportamiento. No equivale\nel lugar donde viven las reglas\nnecesariamente a la base de\ndel negocio.\ndatos.\nModelo Vista\nconserva estado y reglas presenta información\nIDEA CLAVE La separación funciona cuando cada parte puede explicar una responsabilidad propia.\n31\nARQUITECTURA DE SOFTWARE - CT10073 - UNIDAD 1-INGENIERA SOLANGIE GARAVITO",
+      "table_text": ""
+    },
+    {
+      "page_num": 35,
+      "text": "Cambiar la prioridad de una tarea recorre tres responsabilidades\nUsuario Controlador Modelo Vista\nselecciona prioridad interpreta valida y cambia representa\nComprobación\nSi la aplicación cambia de lista a tablero, la vista cambia. La regla que determina si una prioridad es válida\npermanece en el modelo.\nIDEA CLAVE El recorrido revela quién interpreta, quién decide y quién presenta.\n32\nARQUITECTURA DE SOFTWARE - CT10073 - UNIDAD 1-INGENIERA SOLANGIE GARAVITO",
+      "table_text": " | Comprobación\nSi la aplicación cambia de lista a tablero, la vista cambia. La regla que determina si una prioridad es válida\npermanece en el modelo.\n"
+    },
+    {
+      "page_num": 36,
+      "text": "Variantes de MVC conservan la intención, aunque cambie el flujo\nLo que debe conservarse Lo que puede variar\nLa representación no concentra las reglas y el Quién actualiza la vista, cómo se notifican\nmodelo puede evolucionar con menor cambios y cuánto coordina el controlador\ndependencia de controles o pantallas concretas. dependen del framework y de la variante\nutilizada.\nIDEA CLAVE Reconocer MVC por su intención y responsabilidades evita depender de una implementación particular.\n33\nARQUITECTURA DE SOFTWARE - CT10073 - UNIDAD 1-INGENIERA SOLANGIE GARAVITO",
+      "table_text": " | Lo que debe conservarse\nLa representación no concentra las reglas y el\nmodelo puede evolucionar con menor\ndependencia de controles o pantallas concretas.\n | Lo que puede variar\nQuién actualiza la vista, cómo se notifican\ncambios y cuánto coordina el controlador\ndependen del framework y de la variante\nutilizada.\n"
+    },
+    {
+      "page_num": 37,
+      "text": "MVC protege el modelo, pero exige coordinación adicional\nAporta cuando Exige resolver Se deteriora cuando\nLa interfaz cambia con Cómo se comunican las tres El controlador concentra todo,\nfrecuencia, el mismo estado partes, dónde vive el estado y la vista contiene reglas o el\ntiene varias representaciones o cómo evitar duplicarlo entre modelo queda reducido a\nlas reglas deben probarse sin modelo y vista. objetos sin comportamiento.\ncontroles visuales.\nIDEA CLAVE Una pantalla trivial puede no justificar la separación completa.\n34\nARQUITECTURA DE SOFTWARE - CT10073 - UNIDAD 1-INGENIERA SOLANGIE GARAVITO",
+      "table_text": " | Aporta cuando\nLa interfaz cambia con\nfrecuencia, el mismo estado\ntiene varias representaciones o\nlas reglas deben probarse sin\ncontroles visuales.\n | Exige resolver\nCómo se comunican las tres\npartes, dónde vive el estado y\ncómo evitar duplicarlo entre\nmodelo y vista.\n | Se deteriora cuando\nEl controlador concentra todo,\nla vista contiene reglas o el\nmodelo queda reducido a\nobjetos sin comportamiento.\n"
+    },
+    {
+      "page_num": 38,
+      "text": "RESUMEN MVC\nARQUITECTURA DE SOFTWARE - CT10073 - UNIDAD 1-INGENIERA SOLANGIE GARAVITO",
+      "table_text": ""
+    },
+    {
+      "page_num": 39,
+      "text": "Los cuatro estilos organizan problemas diferentes\nForma Problema que ayuda a ordenar Elementos principales Riesgo si se aplica mal\nCapas Responsabilidades técnicas mezcladas Capas y dependencias dirigidas Capas vacías o accesos que saltan fronteras\nAcoplamiento al servidor y fallos de red\nCliente-servidor Capacidades duplicadas entre consumidores Clientes, servidor y contrato\nignorados\nTuberías y filtros Proceso extenso con transformaciones sucesivas Filtros, tuberías y formatos Estado oculto y contratos incompatibles\nMVC Reglas acopladas a la interfaz Modelo, vista y controlador Vista o controlador concentran las reglas\nIDEA CLAVE La selección comienza por reconocer la forma del problema, no por preferir un nombre.\n35\nARQUITECTURA DE SOFTWARE - CT10073 - UNIDAD 1-INGENIERA SOLANGIE GARAVITO",
+      "table_text": "Forma | Problema que ayuda a ordenar | Elementos principales | Riesgo si se aplica mal\nCapas | Responsabilidades técnicas mezcladas | Capas y dependencias dirigidas | Capas vacías o accesos que saltan fronteras\nCliente-servidor | Capacidades duplicadas entre consumidores | Clientes, servidor y contrato | Acoplamiento al servidor y fallos de red\nignorados\nTuberías y filtros | Proceso extenso con transformaciones sucesivas | Filtros, tuberías y formatos | Estado oculto y contratos incompatibles\nMVC | Reglas acopladas a la interfaz | Modelo, vista y controlador | Vista o controlador concentran las reglas\n"
+    },
+    {
+      "page_num": 40,
+      "text": "Matriz de comparación arquitectónica\n35\nARQUITECTURA DE SOFTWARE - CT10073 - UNIDAD 1-INGENIERA SOLANGIE GARAVITO",
+      "table_text": ""
+    },
+    {
+      "page_num": 41,
+      "text": "No tenemos una formula mágica pero si un entendimiento del\nsistema\nARQUITECTURA DE SOFTWARE - CT10073 - UNIDAD 1-INGENIERA SOLANGIE GARAVITO",
+      "table_text": ""
+    },
+    {
+      "page_num": 42,
+      "text": "Ejemplo\nARQUITECTURA DE SOFTWARE - CT10073 - UNIDAD 1-INGENIERA SOLANGIE GARAVITO",
+      "table_text": ""
+    },
+    {
+      "page_num": 43,
+      "text": "Ejemplo\nARQUITECTURA DE SOFTWARE - CT10073 - UNIDAD 1-INGENIERA SOLANGIE GARAVITO",
+      "table_text": ""
+    },
+    {
+      "page_num": 44,
+      "text": "JUSTIFICACIÓN\nARQUITECTURA DE SOFTWARE - CT10073 - UNIDAD 1-INGENIERA SOLANGIE GARAVITO",
+      "table_text": ""
+    }
+  ]
+}

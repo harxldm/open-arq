@@ -1,0 +1,206 @@
+{
+  "filename": "Atributos_Calidad_Escenarios_Utility_Tree.pdf",
+  "type": "pdf",
+  "pages": [
+    {
+      "page_num": 1,
+      "text": "UNIDAD 1\nAtributos de calidad\nEscenarios y Utility Tree\nArquitectura de Software - CT10073 - Ingeniería de Sistemas y Computación\nDe requisitos a decisiones arquitectónicas verificables\nARQUITECTURA DE SOFTWARE - CT10073 - UNIDAD 1-INGENIERA SOLANGIE GARAVITO",
+      "table_text": "\nUNIDAD 1\nAtributos de calidad\nEscenarios y Utility Tree\nArquitectura de Software - CT10073 - Ingeniería de Sistemas y Computación\nDe requisitos a decisiones arquitectónicas verificables\nARQUITECTURA DE SOFTWARE - CT10073 - UNIDAD 1-INGENIERA SOLANGIE GARAVITO\n"
+    },
+    {
+      "page_num": 2,
+      "text": "1\nCONCEPTO\nQué es un atributo de calidad\nEs una propiedad observable que expresa cómo debe comportarse o evolucionar un sistema bajo una condición\nrelevante. Ejemplos: tiempo de respuesta, recuperación, protección y facilidad de cambio.\nSíntesis docente basada en ISO/IEC 25010 y el enfoque de escenarios del SEI.\nPREGUNTA QUE RESPONDE ¿Qué tan bien debe cumplir el sistema una expectativa y bajo qué condiciones?\nQUÉ ES PARA QUÉ SIRVE CÓMO SE USA\nUna cualidad del comportamiento o de la Permite comparar alternativas, anticipar Se concreta mediante un escenario con\nevolución del software. No describe una riesgos y justificar decisiones que afectan la estímulo, contexto, respuesta y medida; luego\nfunción específica. estructura. se vincula con diseño, pruebas y operación.\nNombrar el atributo abre la conversación; especificarlo permite diseñar y verificar.\n6\nARQUITECTURA DE SOFTWARE - CT10073 - UNIDAD 1-INGENIERA SOLANGIE GARAVITO",
+      "table_text": ""
+    },
+    {
+      "page_num": 3,
+      "text": "1\n¿Cuál de estos RNF permite diseñar y probar?\nEl 95 % de las consultas responde en ≤ 2 s con 3.000\nEl sistema debe ser rápido\nusuarios concurrentes\nNo declara carga, operación, frontera ni umbral de aceptación.\nDeclara una condición observable y un criterio que puede verificarse.\nNombrar el atributo orienta la conversación; especificar el escenario crea un compromiso verificable.\nLa pregunta que guiará la sesión\n¿Quién provoca qué, sobre cuál parte, en qué condición, qué debe ocurrir y cómo se medirá?\n2\nARQUITECTURA DE SOFTWARE - CT10073 - UNIDAD 1-INGENIERA SOLANGIE GARAVITO",
+      "table_text": ""
+    },
+    {
+      "page_num": 4,
+      "text": "1\nDe RF/RNF a escenarios priorizados\nLa secuencia evita saltar desde una frase vaga directamente a una tecnología.\n1. Revisar 2. Detectar 3. Redactar 4. Validar\nSeparar funciones, cualidades y Elegir los drivers que pueden Completar source, stimulus, artifact, Comprobar completitud, coherencia\nrestricciones. cambiar la estructura. environment, response y measure. y verificabilidad.\n5. Organizar 6. Priorizar 7. Transferir\nRefinar atributos en un Utility Tree. Asignar Importancia y Dificultad Aplicar el método a los requisitos\nH/M/L por escenario. del proyecto propio.\nResultado esperado\n– Una base trazable para seleccionar tácticas, documentar decisiones y definir pruebas.\n4\nARQUITECTURA DE SOFTWARE - CT10073 - UNIDAD 1-INGENIERA SOLANGIE GARAVITO",
+      "table_text": ""
+    },
+    {
+      "page_num": 5,
+      "text": "1\nCLASIFICACIÓN OPERATIVA\nRF, atributo, restricción y escenario no son equivalentes\nTIPO PREGUNTA QUE RESPONDE EJEMPLO\nRequisito funcional ¿Qué capacidad ofrece el sistema? Registrar una solicitud y consultar su estado.\nAtributo de calidad ¿Cómo debe comportarse o poder evolucionar? Responder con baja latencia durante el pico.\nDebe integrarse con el proveedor institucional\nRestricción ¿Qué decisión o límite ya viene impuesto?\nexistente.\nCon carga pico, el 95 % de consultas responde en\nEscenario de calidad ¿Bajo qué estímulo se acepta el comportamiento?\n≤ 2 s.\nUna misma frase puede mezclar categorías; sepárelas antes de diseñar.\nPrueba rápida\nSi el enunciado solo dice qué hace, es RF; si impone una tecnología, puede ser restricción; si define conducta y medida, es escenario.\n8\nARQUITECTURA DE SOFTWARE - CT10073 - UNIDAD 1-INGENIERA SOLANGIE GARAVITO",
+      "table_text": "TIPO PREGUNTA QUE RESPONDE EJEMPLO\nRequisito funcional ¿Qué capacidad ofrece el sistema? Registrar una solicitud y consultar su estado.\nAtributo de calidad ¿Cómo debe comportarse o poder evolucionar? Responder con baja latencia durante el pico.\nDebe integrarse con el proveedor institucional\nRestricción ¿Qué decisión o límite ya viene impuesto?\nexistente.\nCon carga pico, el 95 % de consultas responde en\nEscenario de calidad ¿Bajo qué estímulo se acepta el comportamiento?\n≤ 2 s.\n"
+    },
+    {
+      "page_num": 6,
+      "text": "1\nEL PROBLEMA DE LAS ETIQUETAS\nRápido, seguro y escalable todavía no son requisitos\nUna etiqueta nombra una intención Un escenario delimita una obligación\nAyuda a descubrir preocupaciones, pero admite interpretaciones Define quién o qué actúa, la frontera afectada, la condición y la\nincompatibles. medida.\nDos equipos pueden aceptar que el sistema sea “rápido” y aun diseñar para cargas, operaciones y latencias completamente\ndistintas.\nEl costo oculto\nLa ambigüedad reaparece tarde como discusión de diseño, prueba fallida o expectativa incumplida.\n9 ARQUITECTURA DE SOFATRWQAURITEE -CTCUTR10A0 D73E -SOUFNTIWDAADRE 1 --I NCTG1E0N0I7E3R A- SUONLIDAANDG I1E, GSAESRIAÓVNIT 2O",
+      "table_text": ""
+    },
+    {
+      "page_num": 7,
+      "text": "1\nDEFINICIÓN DE TRABAJO\nUn atributo importa cuando puede cambiar la estructura\nUn atributo de calidad expresa una propiedad observable del producto o de su evolución y establece criterios para\nespecificarla, medirla o evaluarla.\nISO/IEC 25010:2023 aporta el modelo de referencia; el análisis arquitectónico determina cuáles son drivers.\nPREGUNTA QUE RESPONDE ¿Esta cualidad exige decisiones estructurales, coordinación o mecanismos transversales?\nNo todo deseo de calidad se convierte en driver. Si puede resolverse localmente sin comprometer otros elementos, puede permanecer como decisión\nde diseño detallado.\nTres señales de impacto arquitectónico\nAtraviesa componentes o equipos; modifica el modo de falla o despliegue; exige trade-offs con otras cualidades.\nConsecuencia: priorice pocos drivers y especifíquelos con escenarios verificables.\n10 ARQUITECTURA DE SOFATRWQAURITEE -CTCUTR10A0 D73E -SOUFNTIWDAADRE 1 --I NCTG1E0N0I7E3R A- SUONLIDAANDG I1E, GSAESRIAÓVNIT 2O",
+      "table_text": ""
+    },
+    {
+      "page_num": 8,
+      "text": "1\nISO/IEC 25010:2023\nNueve características para revisar la calidad del producto\n01 02 03 04\nAdecuación funcional Eficiencia de desempeño Compatibilidad Capacidad de interacción\n05 06 07 08\nFiabilidad Seguridad Mantenibilidad Flexibilidad\n09 · Seguridad operacional\nLa edición 2023 define nueve características. Úselas para revisar cobertura; después refine las relevantes en escenarios.\nLa norma organiza el vocabulario; no asigna la prioridad de su proyecto.\n11\nARQUITECTURA DE SOFTWARE - CT10073 - UNIDAD 1-INGENIERA SOLANGIE GARAVITO",
+      "table_text": ""
+    },
+    {
+      "page_num": 9,
+      "text": "1\nSELECCIÓN DE DRIVERS\nTres pruebas para no convertir todo RNF en arquitectura\nUse las pruebas como filtro inicial. Una respuesta positiva fuerte justifica refinar el requisito como escenario y discutirlo con interesados.\nPRUEBA PREGUNTA EVIDENCIA A BUSCAR\n¿Obliga a organizar, comunicar o\nImpacto estructural Componentes afectados, dependencias, replicación, fronteras o modos de falla.\ndesplegar distinto?\n¿Cruza varios módulos, equipos o\nAlcance transversal Responsables, interfaces, procesos operativos y coordinación necesaria.\nmomentos del ciclo de vida?\n¿Una decisión para mejorarlo perjudica\nRiesgo o trade-off Alternativas, sensibilidad, incertidumbre y costo de reversión.\notra cualidad?\nEl filtro no reemplaza la negociación con stakeholders; evita priorizar por intuición técnica aislada.\n12\nARQUITECTURA DE SOFTWARE - CT10073 - UNIDAD 1-INGENIERA SOLANGIE GARAVITO",
+      "table_text": "PRUEBA PREGUNTA EVIDENCIA A BUSCAR\n¿Obliga a organizar, comunicar o\nImpacto estructural Componentes afectados, dependencias, replicación, fronteras o modos de falla.\ndesplegar distinto?\n¿Cruza varios módulos, equipos o\nAlcance transversal Responsables, interfaces, procesos operativos y coordinación necesaria.\nmomentos del ciclo de vida?\n¿Una decisión para mejorarlo perjudica\nRiesgo o trade-off Alternativas, sensibilidad, incertidumbre y costo de reversión.\notra cualidad?\n"
+    },
+    {
+      "page_num": 10,
+      "text": "1\nSELECCIÓN DE DRIVERS\nAplicación del filtro a tres candidatos\nCada requisito no funcional pasa por las tres pruebas. Solo cuando responde con evidencia positiva en las tres es un driver arquitectural.\nREQUISITO CANDIDATO IMPACTO ESTRUCTURAL ALCANCE TRANSVERSAL RIESGO O TRADE-OFF DRIVER\n✓ ✓ ✓\nLatencia p95 < 200 ms\nFuerza caché, réplicas de Compite con consistencia\nCruza capa de datos, servicios SÍ\nEn consulta de saldo, bajo 5.000 usuarios lectura y particionamiento de fuerte y con costo de\nde dominio, red y despliegue.\nconcurrentes en hora pico. datos. infraestructura.\n✗ ✗ ✗\nColor del botón 'Iniciar sesión'\nCambio local en un\nUn solo módulo, sin efectos en No compromete ninguna otra NO\nDebe usar el azul institucional en la pantalla de componente de UI, no altera\nel ciclo de vida del sistema. cualidad del sistema.\nlogin. estructura.\n✓ ✓ ✓\nCumplimiento de habeas data\nExige módulo de auditoría, Degrada desempeño y\nToca todos los componentes SÍ\nLey 1581 de 2012: auditoría de accesos y borrado cifrado en reposo y gestión de encarece la operación y\nque manejan datos personales.\na solicitud del titular. identidades. evolución.\nRegla: si alguna prueba responde 'no' con evidencia, el requisito se gestiona en otro nivel (UI, operación, contrato de servicio), no como decisión arquitectural.\n13\nARQUITECTURA DE SOFTWARE - CT10073 - UNIDAD 1-INGENIERA SOLANGIE GARAVITO",
+      "table_text": "REQUISITO CANDIDATO | IMPACTO ESTRUCTURAL | ALCANCE TRANSVERSAL | RIESGO O TRADE-OFF | DRIVER\n✓ ✓ ✓\nLatencia p95 < 200 ms\nFuerza caché, réplicas de Compite con consistencia\nCruza capa de datos, servicios SÍ\nEn consulta de saldo, bajo 5.000 usuarios lectura y particionamiento de fuerte y con costo de\nde dominio, red y despliegue.\nconcurrentes en hora pico. datos. infraestructura. |  |  |  | \n✗ ✗ ✗\nColor del botón 'Iniciar sesión'\nCambio local en un\nUn solo módulo, sin efectos en No compromete ninguna otra NO\nDebe usar el azul institucional en la pantalla de componente de UI, no altera\nel ciclo de vida del sistema. cualidad del sistema.\nlogin. estructura. |  |  |  | \n✓ ✓ ✓\nCumplimiento de habeas data\nExige módulo de auditoría, Degrada desempeño y\nToca todos los componentes SÍ\nLey 1581 de 2012: auditoría de accesos y borrado cifrado en reposo y gestión de encarece la operación y\nque manejan datos personales.\na solicitud del titular. identidades. evolución. |  |  |  | \n"
+    },
+    {
+      "page_num": 11,
+      "text": "1\nLOS ATRIBUTOS COMPITEN\nMaximizar una cualidad suele mover otra (UTILITY TREE)\nUn diseño se evalúa contra un conjunto priorizado, no contra un atributo aislado.\nRENDIMIENTO DISPONIBILIDAD MODIFICABILIDAD\nMás abstracciones y\nMenos trabajo por solicitud Más redundancia y recuperación\ndesacoplamiento\nPuede reducir validaciones, trazabilidad o Aumenta complejidad operativa, consistencia Puede añadir saltos, configuración y superficie\naislamiento. y costo. de prueba.\nEl trade-off no significa que una cualidad deba fallar: significa que una decisión tiene consecuencias que deben hacerse explícitas.\nLa prioridad evita discusiones abstractas: cuando dos escenarios chocan, muestra cuál protege más valor y cuál concentra más riesgo.\nSi el problema es de valor Si el problema es de incertidumbre Si el problema es de medida\nexplore Dificultad con análisis, prototipo o\nnegocie Importancia con interesados. vuelva al escenario y precise el criterio.\nprueba.\n14\nARQUITECTURA DE SOFTWARE - CT10073 - UNIDAD 1-INGENIERA SOLANGIE GARAVITO",
+      "table_text": ""
+    },
+    {
+      "page_num": 12,
+      "text": "II PARTE II\nEscenarios de calidad de seis\npartes\nUna estructura mínima para convertir una intención de calidad en comportamiento\nverificable y útil para arquitectura, pruebas y operación.\nARQUITECTURA DE SOFTWARE - CT10073 - UNIDAD 1-INGENIERA SOLANGIE GARAVITO",
+      "table_text": "II | PARTE II\nEscenarios de calidad de seis\npartes\nUna estructura mínima para convertir una intención de calidad en comportamiento\nverificable y útil para arquitectura, pruebas y operación.\nARQUITECTURA DE SOFTWARE - CT10073 - UNIDAD 1-INGENIERA SOLANGIE GARAVITO\n"
+    },
+    {
+      "page_num": 13,
+      "text": "MODELO SEI\nLas seis partes forman una sola historia verificable\nCada parte responde una pregunta. Si falta una, el equipo completa el vacío con supuestos distintos.\n1 · Source 2 · Stimulus 3 · Artifact 4 · Environment\n¿Quién o qué genera el evento? ¿Qué evento o condición afecta al ¿Qué parte concreta recibe el ¿Bajo qué estado o condición\nsistema? estímulo? ocurre?\n5 · Response 6 · Response measure Atributo\n¿Qué comportamiento observable se ¿Con qué umbral se acepta la Etiqueta la familia de calidad; no\nexige? respuesta? sustituye ninguna de las seis partes.\nRegla de coherencia\n– Lea las seis partes como una sola secuencia causal: fuente → estímulo → artefacto y entorno → respuesta → medida.\n17\nARQUITECTURA DE SOFTWARE - CT10073 - UNIDAD 1-INGENIERA SOLANGIE GARAVITO",
+      "table_text": ""
+    },
+    {
+      "page_num": 14,
+      "text": "2\n1 · SOURCE\nLa fuente explica de dónde nace la presión\nEs la entidad que genera el estímulo: usuario, sistema externo, operador, atacante, desarrollador, dispositivo o evento\nfísico.\nNo confunda source con el componente afectado: quien provoca el evento puede estar fuera del sistema.\nPREGUNTA QUE RESPONDE ¿Quién o qué inicia la situación que exige una respuesta de calidad?\nFuentes distintas pueden exigir respuestas distintas. Una consulta de usuario, un lote nocturno y un atacante no representan la misma presión.\nError frecuente\nEscribir “el sistema” como source cuando en realidad se desconoce el origen del evento.\nPrueba: la fuente debe poder generar el estímulo descrito sin contradicción.\n18\nARQUITECTURA DE SOFTWARE - CT10073 - UNIDAD 1-INGENIERA SOLANGIE GARAVITO",
+      "table_text": ""
+    },
+    {
+      "page_num": 15,
+      "text": "2\n2 · STIMULUS\nEl estímulo es un evento, no el atributo deseado\nDescribe una condición que llega al sistema: solicitud, cambio, falla, ataque, aumento de carga, mensaje incompatible o\nacción de mantenimiento.\n“Rendimiento” y “seguridad” son categorías; “llegan 3.000 consultas concurrentes” y “se intenta acceder sin autorización” son estímulos.\nPREGUNTA QUE RESPONDE ¿Qué ocurre exactamente para que el sistema tenga que reaccionar?\nUn estímulo útil es específico, observable y compatible con la fuente. Evite incluir la solución dentro del evento.\nError frecuente\nEscribir “cuando se necesite” o “si hay muchos usuarios” sin definir la situación que activa la respuesta.\nPrueba: otra persona debe poder reproducir o simular el estímulo.\n19\nARQUITECTURA DE SOFTWARE - CT10073 - UNIDAD 1-INGENIERA SOLANGIE GARAVITO",
+      "table_text": ""
+    },
+    {
+      "page_num": 16,
+      "text": "2\n3 · ARTIFACT\nEl artefacto fija la frontera que debe responder\nPuede ser el sistema completo, un servicio, componente, interfaz, base de datos, canal, proceso de despliegue o\nartefacto de código.\nUna frontera demasiado amplia oculta responsabilidades; una demasiado estrecha puede ignorar el comportamiento end-to-end.\nPREGUNTA QUE RESPONDE ¿Qué parte recibe el estímulo y queda obligada por la respuesta?\nEl mismo estímulo puede afectar artefactos distintos. La latencia de una API no equivale al tiempo total percibido por el usuario.\nError frecuente\nUsar “la aplicación” aunque la medida dependa de una cadena de servicios o de un proveedor externo.\nPrueba: la frontera elegida debe tener responsables y puntos de observación identificables.\n20\nARQUITECTURA DE SOFTWARE - CT10073 - UNIDAD 1-INGENIERA SOLANGIE GARAVITO",
+      "table_text": ""
+    },
+    {
+      "page_num": 17,
+      "text": "2\n4 · ENVIRONMENT\nEl entorno declara cuándo aplica la exigencia\nDescribe el estado relevante: operación normal, carga pico, modo degradado, mantenimiento, despliegue, recuperación\no conectividad limitada.\nSin entorno, el requisito parece exigir el mismo nivel bajo cualquier condición, incluso cuando negocio acepta degradación controlada.\nPREGUNTA QUE RESPONDE ¿Bajo qué estado operativo, carga, momento o restricción ocurre el estímulo?\nEl entorno debe diferenciar condiciones que cambian la respuesta esperada. “Siempre” solo sirve si realmente fue negociado.\nError frecuente\nConfundir entorno con infraestructura: “en la nube” dice dónde, pero no necesariamente bajo qué condición opera.\nPrueba: cambie el entorno y pregunte si la respuesta o la medida deberían cambiar.\n21\nARQUITECTURA DE SOFTWARE - CT10073 - UNIDAD 1-INGENIERA SOLANGIE GARAVITO",
+      "table_text": ""
+    },
+    {
+      "page_num": 18,
+      "text": "2\n5 · RESPONSE\nLa respuesta describe conducta observable, no una tecnología\nfavorita\nExpresa qué hace el sistema: procesa, rechaza, registra, aísla, notifica, recupera, degrada, conserva datos o permite\nrealizar el cambio.\n“Usar caché”, “poner microservicios” o “cifrar con X” son decisiones o tácticas; pueden ser alternativas para lograr la respuesta.\nPREGUNTA QUE RESPONDE ¿Qué comportamiento debe observarse después del estímulo?\nLa respuesta puede tener varias acciones, pero debe mantener una relación causal con el estímulo y el artefacto.\nError frecuente\nPrescribir una solución antes de acordar el comportamiento que esa solución debe garantizar.\nPrueba: deberían existir varias alternativas arquitectónicas plausibles para producir la respuesta.\n22\nARQUITECTURA DE SOFTWARE - CT10073 - UNIDAD 1-INGENIERA SOLANGIE GARAVITO",
+      "table_text": ""
+    },
+    {
+      "page_num": 19,
+      "text": "2\n6 · RESPONSE MEASURE\nLa medida convierte la expectativa en criterio de aceptación\nDefine magnitud, unidad, población o percentil, ventana temporal y umbral: latencia, disponibilidad, pérdida, tiempo de\nrecuperación, esfuerzo o tasa de éxito.\n“Rápidamente”, “sin afectar” y “fácilmente” no indican cómo decidir si la respuesta fue suficiente.\nPREGUNTA QUE RESPONDE ¿Qué se observará y qué valor separa aceptación de incumplimiento?\nUna medida útil declara el punto de observación y evita promedios que oculten casos extremos. El valor debe negociarse con evidencia del contexto.\nError frecuente\nInventar un número técnicamente cómodo o copiar un benchmark sin relacionarlo con el objetivo del negocio.\nPrueba: describa la prueba o telemetría capaz de producir la medida.\n23\nARQUITECTURA DE SOFTWARE - CT10073 - UNIDAD 1-INGENIERA SOLANGIE GARAVITO",
+      "table_text": ""
+    },
+    {
+      "page_num": 20,
+      "text": "2\nPLANTILLA DE REDACCIÓN\nUna frase puede conservar las seis partes\nFUENTE + ESTÍMULO Cuando [source] genera o provoca [stimulus]...\nARTEFACTO + ENTORNO ...sobre [artifact], mientras el sistema está en [environment]...\nRESPUESTA ...el sistema debe [response]...\nMEDIDA ...de modo que [response measure].\nLa gramática no es el objetivo: la trazabilidad sí\nPuede documentarse como tabla o historia. Lo obligatorio es conservar las seis decisiones de especificación sin contradicciones.\nSi el escenario no cabe en una frase clara, revise si mezcló varios estímulos o atributos.\n24\nARQUITECTURA DE SOFTWARE - CT10073 - UNIDAD 1-INGENIERA SOLANGIE GARAVITO",
+      "table_text": ""
+    },
+    {
+      "page_num": 21,
+      "text": "2\nEJEMPLO · RENDIMIENTO\nInscripción académica durante el pico\nValores ilustrativos: deben sustituirse por cargas y umbrales acordados para cada proyecto.\n01\nSOURCE + STIMULUS Estudiantes autenticados envían hasta 3.000 consultas concurrentes de cupos.\n02\nARTIFACT + ENVIRONMENT API de inscripción, durante la apertura de matrículas y con operación normal.\nValidar la solicitud y devolver disponibilidad actualizada sin perder peticiones\n03\nRESPONSE\naceptadas.\n04\nRESPONSE MEASURE ≥ 95 % responde en ≤ 2 s; ninguna respuesta aceptada supera 5 s.\n25\nARQUITECTURA DE SOFTWARE - CT10073 - UNIDAD 1-INGENIERA SOLANGIE GARAVITO",
+      "table_text": ""
+    },
+    {
+      "page_num": 22,
+      "text": "2\nEJEMPLO · DISPONIBILIDAD\nFalla temporal de un proveedor de pagos\nEl escenario especifica continuidad y recuperación sin imponer todavía una táctica concreta.\n01\nSOURCE + STIMULUS La pasarela externa deja de responder después de recibir una solicitud de pago.\n02\nARTIFACT + ENVIRONMENT Componente de pagos, durante operación normal con pedidos en curso.\nConservar el intento, informar estado pendiente y permitir reconciliación\n03\nRESPONSE\nposterior.\nCero cobros duplicados; estado final conciliado en ≤ 2 min tras recuperar el\n04\nRESPONSE MEASURE\nproveedor.\n26\nARQUITECTURA DE SOFTWARE - CT10073 - UNIDAD 1-INGENIERA SOLANGIE GARAVITO",
+      "table_text": ""
+    },
+    {
+      "page_num": 23,
+      "text": "2\nEJEMPLO · SEGURIDAD\nIntentos automatizados de acceso\nSeguridad necesita comportamiento y medida; “el sistema será seguro” no define aceptación.\n01\nSOURCE + STIMULUS Un actor no autenticado realiza 20 intentos fallidos por minuto sobre una cuenta.\n02\nARTIFACT + ENVIRONMENT Servicio de autenticación expuesto a internet, durante operación normal.\n03\nRESPONSE Limitar intentos, registrar el evento y alertar sin revelar si la cuenta existe.\nOrigen limitado en ≤ 10 s; cero datos de cuenta expuestos; evento de auditoría\n04\nRESPONSE MEASURE\ncompleto.\n27 ARQUITECTURA DE SOFATRWQAURITEE -CTCUTR10A0 D73E -SOUFNTIWDAADRE 1 --I NCTG1E0N0I7E3R A- SUONLIDAANDG I1E, GSAESRIAÓVNIT 2O",
+      "table_text": ""
+    },
+    {
+      "page_num": 24,
+      "text": "2\nEJEMPLO · MODIFICABILIDAD\nAgregar un segundo proveedor de notificaciones\nLa medida de cambio incluye esfuerzo, alcance y regresión; no solo tiempo de codificación.\n01\nSOURCE + STIMULUS El responsable de producto solicita incorporar un nuevo proveedor de mensajería.\n02\nARTIFACT + ENVIRONMENT Subsistema de notificaciones, durante mantenimiento planificado.\nImplementar, probar y desplegar el proveedor sin cambiar a los consumidores\n03\nRESPONSE\nexistentes.\n≤ 2 persona-días; cambios confinados al adaptador y configuración; regresión\n04\nRESPONSE MEASURE\ncompleta aprobada.\n28 ARQUITECTURA DE SOFATRWQAURITEE -CTCUTR10A0 D73E -SOUFNTIWDAADRE 1 --I NCTG1E0N0I7E3R A- SUONLIDAANDG I1E, GSAESRIAÓVNIT 2O",
+      "table_text": ""
+    },
+    {
+      "page_num": 25,
+      "text": "2\nEJEMPLO · INTEROPERABILIDAD\nEvolución del contrato de un sistema externo\nEl escenario separa mensajes válidos, incompatibles y dañinos para los datos.\n01\nSOURCE + STIMULUS Un sistema aliado envía mensajes válidos con la versión 2 de su esquema.\n02\nARTIFACT + ENVIRONMENT Servicio de integración, durante una transición donde conviven versiones 1 y 2.\nValidar, transformar y procesar ambas versiones; rechazar mensajes inválidos con\n03\nRESPONSE\ncausa.\n04\nRESPONSE MEASURE ≥ 99,5 % de mensajes válidos procesados en ≤ 3 s; cero corrupción de datos.\n29 ARQUITECTURA DE SOFATRWQAURITEE -CTCUTR10A0 D73E -SOUFNTIWDAADRE 1 --I NCTG1E0N0I7E3R A- SUONLIDAANDG I1E, GSAESRIAÓVNIT 2O",
+      "table_text": ""
+    },
+    {
+      "page_num": 26,
+      "text": "2\nEJEMPLO · CAPACIDAD DE INTERACCIÓN\nPrimera solicitud desde un teléfono móvil\nLa calidad de interacción se especifica con tarea, población, contexto y criterio observable.\nUna persona que usa el sistema por primera vez intenta crear y enviar una\n01\nSOURCE + STIMULUS\nsolicitud.\n02\nARTIFACT + ENVIRONMENT Interfaz móvil, sin capacitación previa y con conectividad estable.\n03\nRESPONSE Guiar el diligenciamiento, prevenir pérdida de datos y explicar errores corregibles.\n≥ 90 % completa la tarea sin ayuda en ≤ 3 min durante una prueba con usuarios\n04\nRESPONSE MEASURE\nobjetivo.\n30 ARQUITECTURA DE SOFATRWQAURITEE -CTCUTR10A0 D73E -SOUFNTIWDAADRE 1 --I NCTG1E0N0I7E3R A- SUONLIDAANDG I1E, GSAESRIAÓVNIT 2O",
+      "table_text": ""
+    },
+    {
+      "page_num": 27,
+      "text": "2\nCLÍNICA DE REDACCIÓN\nEl mismo atributo: de frase vaga a escenario verificable\nVAGO VERIFICABLE\nCon carga pico definida, el percentil 95 de la operación crítica\nRendimiento “El sistema debe responder rápido.”\nresponde bajo el umbral acordado.\nAnte acceso no autorizado, el servicio rechaza, registra y limita\nSeguridad “Los datos deben estar protegidos.”\nsin exponer información sensible.\nDurante mantenimiento, se incorpora un proveedor dentro del\nModificabilidad “Debe ser fácil agregar proveedores.”\nesfuerzo y alcance de cambio acordados.\nAnte una falla especificada, conserva funciones críticas y\nDisponibilidad “El sistema nunca debe caerse.”\nrecupera el servicio dentro del RTO acordado.\nLa versión verificable todavía necesita valores del contexto\nNo invente umbrales para completar la plantilla. Registre el dato pendiente y la persona que debe confirmarlo.\nLa mejora no consiste en añadir tecnicismos; consiste en eliminar decisiones implícitas.\n31 ARQUITECTURA DE SOFATRWQAURITEE -CTCUTR10A0 D73E -SOUFNTIWDAADRE 1 --I NCTG1E0N0I7E3R A- SUONLIDAANDG I1E, GSAESRIAÓVNIT 2O",
+      "table_text": "VAGO VERIFICABLE\nCon carga pico definida, el percentil 95 de la operación crítica\nRendimiento “El sistema debe responder rápido.”\nresponde bajo el umbral acordado.\nAnte acceso no autorizado, el servicio rechaza, registra y limita\nSeguridad “Los datos deben estar protegidos.”\nsin exponer información sensible.\nDurante mantenimiento, se incorpora un proveedor dentro del\nModificabilidad “Debe ser fácil agregar proveedores.”\nesfuerzo y alcance de cambio acordados.\nAnte una falla especificada, conserva funciones críticas y\nDisponibilidad “El sistema nunca debe caerse.”\nrecupera el servicio dentro del RTO acordado.\n"
+    },
+    {
+      "page_num": 28,
+      "text": "2\nANTIPATRONES DE ESCENARIOS\nCinco formas de aparentar precisión sin especificar\nSEÑAL POR QUÉ FALLA\nAdjetivo sin condición “Rápido”, “robusto” o “intuitivo” cambia de significado según operación, carga y stakeholder.\nNúmero sin origen Un umbral copiado o cómodo no representa necesariamente valor de negocio ni riesgo real.\nSolución incrustada “Usar caché” o “usar microservicios” cierra alternativas antes de acordar la respuesta.\nArtefacto ilimitado “El sistema” oculta la frontera responsable y vuelve ambigua la medición end-to-end.\nVarios eventos en uno Mezclar carga, falla y ataque produce respuestas y medidas imposibles de interpretar.\nUn escenario fuerte reduce ambigüedad sin fingir certeza que todavía no existe.\n32\nARQUITECTURA DE SOFTWARE - CT10073 - UNIDAD 1-INGENIERA SOLANGIE GARAVITO",
+      "table_text": "SEÑAL POR QUÉ FALLA\nAdjetivo sin condición “Rápido”, “robusto” o “intuitivo” cambia de significado según operación, carga y stakeholder.\nNúmero sin origen Un umbral copiado o cómodo no representa necesariamente valor de negocio ni riesgo real.\nSolución incrustada “Usar caché” o “usar microservicios” cierra alternativas antes de acordar la respuesta.\nArtefacto ilimitado “El sistema” oculta la frontera responsable y vuelve ambigua la medición end-to-end.\nVarios eventos en uno Mezclar carga, falla y ataque produce respuestas y medidas imposibles de interpretar.\nUn escenario fuerte reduce ambigüedad sin fingir certeza que todavía no existe.\n"
+    },
+    {
+      "page_num": 29,
+      "text": "2\nVALIDACIÓN DEL ESCENARIO\nTres pruebas antes de aceptarlo como driver\nEl objetivo es encontrar ambigüedades y contradicciones, no premiar que las seis casillas estén llenas.\nPRUEBA PREGUNTA CRITERIO DE ÉXITO\nCompletitud ¿Están presentes las seis partes? Cada parte aporta información distinta; ningún adjetivo sustituye una medida.\n¿La fuente puede generar el estímulo y el\nCoherencia causal La historia puede ejecutarse mentalmente sin saltos ni cambios de frontera.\nartefacto producir la respuesta?\n¿Existe una prueba, observación o\nVerificabilidad Se conoce qué medir, dónde, bajo qué carga y con qué criterio de aceptación.\ncálculo capaz de evaluar la medida?\nSi falla una prueba, refine el escenario antes de discutir tecnologías.\n33\nARQUITECTURA DE SOFTWARE - CT10073 - UNIDAD 1-INGENIERA SOLANGIE GARAVITO",
+      "table_text": "PRUEBA PREGUNTA CRITERIO DE ÉXITO\nCompletitud ¿Están presentes las seis partes? Cada parte aporta información distinta; ningún adjetivo sustituye una medida.\n¿La fuente puede generar el estímulo y el\nCoherencia causal La historia puede ejecutarse mentalmente sin saltos ni cambios de frontera.\nartefacto producir la respuesta?\n¿Existe una prueba, observación o\nVerificabilidad Se conoce qué medir, dónde, bajo qué carga y con qué criterio de aceptación.\ncálculo capaz de evaluar la medida?\n"
+    },
+    {
+      "page_num": 30,
+      "text": "2\nTRAZABILIDAD ARQUITECTÓNICA\nEl escenario conecta intención, decisión y evidencia\nEXPLORAR DECIDIR VERIFICAR\nEl response measure permite comparar El escenario se cita en ADR, vistas y Pruebas, SLO, telemetría y alertas observan\ntácticas y prototipos contra la misma argumentos para explicar qué cualidad si la respuesta se sostiene en construcción y\nobligación. protege una elección. operación.\nSin medida, una demostración técnica puede La decisión registra alternativas, La evidencia puede revelar que el escenario o\nser impresionante y aún no resolver el consecuencias y escenarios afectados. la arquitectura deben revisarse.\nproblema.\nCadena mínima\nRNF → escenario → prioridad → táctica/alternativa → decisión → prueba y observabilidad.\n34\nARQUITECTURA DE SOFTWARE - CT10073 - UNIDAD 1-INGENIERA SOLANGIE GARAVITO",
+      "table_text": ""
+    },
+    {
+      "page_num": 31,
+      "text": "III PARTE III\nUtility Tree: priorizar valor y riesgo\nEl árbol refina atributos en escenarios concretos y cruza Importancia con Dificultad para\ndecidir dónde analizar primero.\nARQUITECTURA DE SOFTWARE - CT10073 - UNIDAD 1-INGENIERA SOLANGIE GARAVITO",
+      "table_text": "III | PARTE III\nUtility Tree: priorizar valor y riesgo\nEl árbol refina atributos en escenarios concretos y cruza Importancia con Dificultad para\ndecidir dónde analizar primero.\nARQUITECTURA DE SOFTWARE - CT10073 - UNIDAD 1-INGENIERA SOLANGIE GARAVITO\n"
+    },
+    {
+      "page_num": 32,
+      "text": "3\nUTILITY TREE\nEl árbol evita priorizar palabras demasiado amplias\nLa raíz expresa la utilidad o calidad global que el sistema debe entregar.\nCada nivel añade precisión: atributo, preocupación específica y escenario verificable.\nLas hojas reciben el par de prioridad porque allí existe suficiente contexto para discutir valor y riesgo.\nUTILITY ATRIBUTO PREOCUPACIÓN ESCENARIO\nLa prioridad pertenece a la hoja, no al nombre genérico del atributo.\nOrden de construcción\nAgrupe escenarios existentes y refine huecos; no invente hojas solo para que el árbol quede simétrico.\n37\nARQUITECTURA DE SOFTWARE - CT10073 - UNIDAD 1-INGENIERA SOLANGIE GARAVITO",
+      "table_text": ""
+    },
+    {
+      "page_num": 33,
+      "text": "3\nNIVELES DEL ÁRBOL\nCada nivel responde una pregunta distinta\nNIVEL FUNCIÓN PREGUNTA\n¿Qué significa que este sistema sea útil y\nUtility Expresa el valor global que se quiere proteger.\nsostenible?\nAtributo Agrupa una familia de comportamiento o evolución. ¿Qué cualidad está en juego?\n¿Latencia de qué, recuperación de qué, cambio de\nPreocupación Acota el aspecto específico del atributo.\nqué?\nEscenario Define evento, respuesta y medida en contexto. ¿Qué hoja puede analizarse y verificarse?\nNo use subcaracterísticas solo por simetría; cree ramas que ayuden a decidir.\nCriterio de calidad\nOtra persona debe poder recorrer la rama y comprender por qué esa hoja pertenece allí.\n38\nARQUITECTURA DE SOFTWARE - CT10073 - UNIDAD 1-INGENIERA SOLANGIE GARAVITO",
+      "table_text": "NIVEL FUNCIÓN PREGUNTA\n¿Qué significa que este sistema sea útil y\nUtility Expresa el valor global que se quiere proteger.\nsostenible?\nAtributo Agrupa una familia de comportamiento o evolución. ¿Qué cualidad está en juego?\n¿Latencia de qué, recuperación de qué, cambio de\nPreocupación Acota el aspecto específico del atributo.\nqué?\nEscenario Define evento, respuesta y medida en contexto. ¿Qué hoja puede analizarse y verificarse?\n"
+    },
+    {
+      "page_num": 34,
+      "text": "3\nIMPORTANCIA H/M/L\nCuánto valor protege el escenario\nNIVEL CRITERIO PREGUNTA DE CALIBRACIÓN\nCondiciona misión, aceptación, cumplimiento o pérdida difícil\nH · Alta ¿El producto podría considerarse inviable si no se cumple?\nde tolerar.\nTiene impacto material, pero existe una alternativa o\nM · Media ¿El incumplimiento obliga a compensar, replanear o reducir alcance?\ndegradación aceptable.\nEs deseable, con impacto marginal frente a otros escenarios\nL · Baja ¿Puede diferirse sin comprometer el objetivo principal?\ndel mismo árbol.\nCompare hojas entre sí y registre quién representa el valor de H/M/L es ordinal: no convierta automáticamente las letras en dinero o\nCalibrar\nnegocio. porcentaje.\n39\nARQUITECTURA DE SOFTWARE - CT10073 - UNIDAD 1-INGENIERA SOLANGIE GARAVITO",
+      "table_text": "NIVEL CRITERIO PREGUNTA DE CALIBRACIÓN\nCondiciona misión, aceptación, cumplimiento o pérdida difícil\nH · Alta ¿El producto podría considerarse inviable si no se cumple?\nde tolerar.\nTiene impacto material, pero existe una alternativa o\nM · Media ¿El incumplimiento obliga a compensar, replanear o reducir alcance?\ndegradación aceptable.\nEs deseable, con impacto marginal frente a otros escenarios\nL · Baja ¿Puede diferirse sin comprometer el objetivo principal?\ndel mismo árbol.\nCompare hojas entre sí y registre quién representa el valor de H/M/L es ordinal: no convierta automáticamente las letras en dinero o\nCalibrar\nnegocio. porcentaje.\n"
+    },
+    {
+      "page_num": 35,
+      "text": "3\nDIFICULTAD H/M/L\nCuánta incertidumbre o riesgo arquitectónico concentra\nNIVEL CRITERIO EVIDENCIA A BUSCAR\nSolución no probada, efecto transversal, dependencia crítica o\nH · Alta Hace falta análisis, prototipo, medición o decisión temprana.\ntrade-off severo.\nEnfoque conocido, pero requiere coordinación, integración o\nM · Media Existen referencias, aunque quedan supuestos importantes.\npruebas relevantes.\nCambio localizado, patrón dominado y evidencia disponible\nL · Baja Puede estimarse y verificarse con trabajo rutinario.\nen el contexto.\nDificultad no es solo horas de programación: incluye Califique la hoja concreta; “seguridad” no es siempre H ni\nNo confundir\nincertidumbre, alcance y riesgo de equivocarse. “mantenibilidad” siempre L.\n40\nARQUITECTURA DE SOFTWARE - CT10073 - UNIDAD 1-INGENIERA SOLANGIE GARAVITO",
+      "table_text": "NIVEL CRITERIO EVIDENCIA A BUSCAR\nSolución no probada, efecto transversal, dependencia crítica o\nH · Alta Hace falta análisis, prototipo, medición o decisión temprana.\ntrade-off severo.\nEnfoque conocido, pero requiere coordinación, integración o\nM · Media Existen referencias, aunque quedan supuestos importantes.\npruebas relevantes.\nCambio localizado, patrón dominado y evidencia disponible\nL · Baja Puede estimarse y verificarse con trabajo rutinario.\nen el contexto.\nDificultad no es solo horas de programación: incluye Califique la hoja concreta; “seguridad” no es siempre H ni\nNo confundir\nincertidumbre, alcance y riesgo de equivocarse. “mantenibilidad” siempre L.\n"
+    },
+    {
+      "page_num": 36,
+      "text": "3\nLECTURA DE LOS PARES\nImportancia y Dificultad se asignan por separado\nPAR TRATAMIENTO INICIAL\nAnalizar primero; buscar sensibilidad, trade-offs y evidencia\nH-H Valor alto y riesgo alto.\ntemprana.\nH-M Valor alto con reto manejable. Diseñar pronto y confirmar supuestos relevantes.\nExplorar si puede afectar decisiones irreversibles o desbloquear\nM-H Valor medio, incertidumbre alta.\notras hojas.\nH-L / L-H Un eje alto y el otro bajo. H-L: asegurar cumplimiento. L-H: cuestionar, diferir o redefinir.\nSe eligió PostgreSQL para el catálogo por su soporte de Preferimos bases relacionales salvo que haya una razón\nEjemplo\nbúsqueda de texto. documentada en contra.\nLos demás pares: M-M, M-L, L-M y L-L se ordenan según dependencias, costo de retraso y capacidad disponible.\nNo multiplique letras: el par conserva dos razones distintas para la conversación.\n41\nARQUITECTURA DE SOFTWARE - CT10073 - UNIDAD 1-INGENIERA SOLANGIE GARAVITO",
+      "table_text": "PAR TRATAMIENTO INICIAL\nAnalizar primero; buscar sensibilidad, trade-offs y evidencia\nH-H Valor alto y riesgo alto.\ntemprana.\nH-M Valor alto con reto manejable. Diseñar pronto y confirmar supuestos relevantes.\nExplorar si puede afectar decisiones irreversibles o desbloquear\nM-H Valor medio, incertidumbre alta.\notras hojas.\nH-L / L-H Un eje alto y el otro bajo. H-L: asegurar cumplimiento. L-H: cuestionar, diferir o redefinir.\nSe eligió PostgreSQL para el catálogo por su soporte de Preferimos bases relacionales salvo que haya una razón\nEjemplo\nbúsqueda de texto. documentada en contra.\n"
+    },
+    {
+      "page_num": 37,
+      "text": "3\nEJEMPLO HIPOTÉTICO\nUtility Tree de un software transaccional genérico\nRAMA / ESCENARIO PAR I-D LECTURA\nRendimiento · P1: consulta pico con p95 ≤ 2 s H-H Protege la operación principal y exige validar carga, datos e integración.\nDisponibilidad · A1: falla de pagos sin duplicados H-H El error tiene impacto alto y el estado incierto concentra riesgo.\nImportancia alta; mecanismos conocidos, con calibración y observabilidad\nSeguridad · S1: intentos automatizados de acceso H-M\npendientes.\nModificabilidad · M1: agregar proveedor en ≤ 2 persona- Valor material, patrón conocido y cambio localizado si la frontera está\nM-L\ndías bien diseñada.\nLos pares son ilustrativos: cada proyecto debe justificarlos con su contexto y stakeholders.\n42\nARQUITECTURA DE SOFTWARE - CT10073 - UNIDAD 1-INGENIERA SOLANGIE GARAVITO",
+      "table_text": "RAMA / ESCENARIO PAR I-D LECTURA\nRendimiento · P1: consulta pico con p95 ≤ 2 s H-H Protege la operación principal y exige validar carga, datos e integración.\nDisponibilidad · A1: falla de pagos sin duplicados H-H El error tiene impacto alto y el estado incierto concentra riesgo.\nImportancia alta; mecanismos conocidos, con calibración y observabilidad\nSeguridad · S1: intentos automatizados de acceso H-M\npendientes.\nModificabilidad · M1: agregar proveedor en ≤ 2 persona- Valor material, patrón conocido y cambio localizado si la frontera está\nM-L\ndías bien diseñada.\n"
+    },
+    {
+      "page_num": 38,
+      "text": "3\nDEL ÁRBOL A LA DECISIÓN\nPriorizar cambia el orden del análisis, no borra los trade-offs\nUse las hojas más importantes y difíciles para orientar preguntas, experimentos y decisiones tempranas.\nVALOR RIESGO CONFLICTO\nImportancia H Dificultad H Dos hojas compiten\nConfirme el stakeholder, objetivo y Identifique supuesto, dependencia o Explicite qué decisión mejora una y qué costo\nconsecuencia de incumplir. mecanismo que todavía no tiene evidencia. impone sobre la otra.\nEl árbol no selecciona la arquitectura automáticamente; estructura la conversación que permite justificarla.\nResultado útil: una lista corta de preguntas y pruebas que reducen incertidumbre antes de comprometer la estructura.\nSi falta valor Si falta evidencia Si falta coherencia\nvuelva a stakeholders. prototipe o mida. refine el escenario.\n43\nARQUITECTURA DE SOFTWARE - CT10073 - UNIDAD 1-INGENIERA SOLANGIE GARAVITO",
+      "table_text": ""
+    },
+    {
+      "page_num": 39,
+      "text": "CANVAS 1\nEscenario de calidad de seis partes\nCopie una hoja por escenario. Mantenga separado el dato confirmado del dato pendiente.\nSOURCE STIMULUS ARTIFACT ENVIRONMENT\nEntidad que genera el evento: Evento reproducible o condición: Frontera afectada y responsable: Estado, carga o momento: ______\n______ ______ ______\nRESPONSE RESPONSE MEASURE DATO PENDIENTE\nComportamiento observable: ______ Métrica, punto de observación y Qué falta, quién puede confirmarlo y\numbral: ______ qué decisión depende de él.\nFrase integrada\n– Cuando ______ provoca ______ sobre ______ en ______, el sistema debe ______ de modo que ______.\n47\nARQUITECTURA DE SOFTWARE - CT10073 - UNIDAD 1-INGENIERA SOLANGIE GARAVITO",
+      "table_text": ""
+    },
+    {
+      "page_num": 40,
+      "text": "Arquitectura de Software - CT10073\nAtributos de calidad, escenarios y Utility Tree\nUniversidad Católica de Colombia - Vigilada Mineducación\nARQUITECTURA DE SOFTWARE - CT10073 - UNIDAD 1-INGENIERA SOLANGIE GARAVITO",
+      "table_text": ""
+    }
+  ]
+}

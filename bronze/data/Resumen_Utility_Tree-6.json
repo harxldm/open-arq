@@ -1,0 +1,11 @@
+{
+  "filename": "Resumen Utility Tree-6.png",
+  "type": "image",
+  "pages": [
+    {
+      "page_num": 1,
+      "text": "6. PRIORIZAR SIN MEZCLAR\n\nATAM: importancia + dificultad arquitectónica\n\nAdaptación didáctica del curso: VN + DA\n\nA\n\nVN - VALOR DE NEGOCIO DA - DIFICULTAD ARQUITECTÓNICA\n¿Qué impacto tiene incumplir el escenario? ¿Qué tan difícil es satisfacerlo en la arquitectura evaluada?\nes + Operación + Complejidad técnica\n5 + Usuarios $ + Dependencias\nñ e Costos = e Incertidumbre\n+ Cumplimiento e Integraciones\nal a É dy e Reputación A e Esfuerzo de validación\nAlta - Media - Baja Alta - Media + Baja\n\nAdapta el criterio de importancia de ATAM Se valora con evidencia de la arquitectura\n\npa — = —_\n\ne | Ejemplo: (VN Alta, DA Alta) > analizar temprano\n\nVN y DA se justifican por separado\n\nNo se suman ni se multiplican; no determinan el orden de implementación\n",
+      "table_text": ""
+    }
+  ]
+}

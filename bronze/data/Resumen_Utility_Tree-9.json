@@ -1,0 +1,11 @@
+{
+  "filename": "Resumen Utility Tree-9.png",
+  "type": "image",
+  "pages": [
+    {
+      "page_num": 1,
+      "text": "9. EJEMPLO - UBICAR Y PRIORIZAR R-01\n\nESCENARIO R-01\n\nDurante la carga pico declarada, el servicio confirma la compra. El p95 extremo a extremo es menor de 2s,\nen ventanas de 5 min.\n\ndesempeño temporal\n\nUBICACIÓN Eficiencia de + | Comportamiento ES [= R-01 + Confirmación\n\nVALORACIÓN INICIAL DEL EQUIPO\n\nVN ALTA\n\nIncumplir el umbral puede aumentar el abandono (24) Medir y controlar la latencia extremo a extremo\nrequiere coordinir varios servicios y dependencias.\n\ny afectar la operación principal.\n\n8 Justificación de negocio AOS Debe validarse contra la arquitectura\n\n(SÍ Par (VN Alta, DA Alta) > Prioridad de análisis 1 | Convención didáctica del curso\n\ns\n\n| VN y DA se justifican por separado; no determinan el orden de implementación\n\n",
+      "table_text": ""
+    }
+  ]
+}

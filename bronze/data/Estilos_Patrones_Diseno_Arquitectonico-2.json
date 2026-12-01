@@ -1,0 +1,371 @@
+{
+  "filename": "Estilos_Patrones_Diseno_Arquitectonico-2.pdf",
+  "type": "pdf",
+  "pages": [
+    {
+      "page_num": 1,
+      "text": "Dependencias\nArquitectura de Software\nDecisiones de\nColaboración\narquitectura\nDespliegue, colaboración y dependencias\nDespliegue\nFacultad de Ingeniería · Ingeniería de Sistemas y Computación",
+      "table_text": "\nColaboración\n\n"
+    },
+    {
+      "page_num": 2,
+      "text": "¿Qué es una decisión de arquitectura?\nUna decisión sobre la estructura o el comportamiento del sistema que condiciona sus cualidades y su evolución.\nUna decisión local afecta una parte acotada del código. Cambiar el\nnombre de un método suele tener poco impacto. Elegir un algoritmo\nDecisión local\npuede ser arquitectónico si determina el rendimiento de todo el\nsistema.\n• Usar un ciclo o una función de orden superior.\n• Nombrar un método o una clase.\nUna decisión de arquitectura establece límites, responsabilidades o\nmecanismos que afectan requisitos importantes, como • Ajustar un cálculo interno sin cambiar su contrato.\ndisponibilidad, rendimiento o facilidad de cambio. Su alcance y sus\nconsecuencias dependen del contexto.\nDecisión de arquitectura\nUn compromiso (trade-off) aparece cuando una alternativa mejora\nuna cualidad y añade costos o limita otra. Separar servicios permite\n• Publicar una aplicación o varios servicios.\ndesplegarlos por su cuenta, pero incorpora comunicación y\n• Comunicar componentes con llamadas o eventos.\noperación por red.\n• Definir qué tecnologías conocen las reglas del negocio.\nLa justificación vincula la decisión con requisitos, alternativas, beneficios, costos y condiciones de revisión.\nVigilada Mineducación Fundamentos 2",
+      "table_text": ""
+    },
+    {
+      "page_num": 3,
+      "text": "Despliegue, colaboración y dependencias\nTres dimensiones para analizar decisiones distintas de un mismo sistema.\nDependencias: ¿Qué código necesita conocer a cuál?\nDependencias Clean Architecture y Arquitectura Hexagonal. Organizan las reglas y sus\nrelaciones con mecanismos externos, como HTTP y SQL.\nColaboración: ¿Cómo solicitan trabajo y comunican resultados las partes?\nColaboración\nSolicitudes y eventos. Determina quién necesita una respuesta y cómo se\nmanejan las demoras o la falta de disponibilidad.\nDespliegue: ¿Qué partes se publican como una unidad?\nDespliegue\nMonolito, monolito modular y microservicios. Determina qué se actualiza y\nescala junto. El proceso define el aislamiento de memoria y fallos.\nLas decisiones se analizan por separado y se revisan en conjunto para comprobar su compatibilidad.\nVigilada Mineducación Fundamentos 3",
+      "table_text": "\nColaboración\n\n"
+    },
+    {
+      "page_num": 4,
+      "text": "Combinación de las tres dimensiones\nUna aplicación combina decisiones de despliegue, colaboración y dependencias.\nCombinación coherente Combinación problemática\nDespliegue Monolito modular. Despliegue Microservicios.\nSolicitudes para obtener resultados y eventos para Cadenas de llamadas síncronas entre todos los\nColaboración Colaboración\ncomunicar hechos. servicios.\nReglas del negocio mezcladas con el código de la base\nDependencias Puertos y adaptadores dentro de cada módulo. Dependencias\nde datos.\nLas llamadas encadenadas y los datos compartidos limitan la autonomía\nCada decisión responde a una necesidad distinta del sistema.\nentre servicios.\nUn sistema en un solo servidor también tiene decisiones de arquitectura.\nUn diagrama debe identificar si representa unidades de despliegue, interacciones en ejecución o dependencias del código. Una vista combinada\nnecesita una leyenda que distinga cada relación.\nUn monolito modular puede aplicar Clean Architecture y puertos y adaptadores dentro de sus módulos.\nVigilada Mineducación Fundamentos 4",
+      "table_text": ""
+    },
+    {
+      "page_num": 5,
+      "text": "Caso de estudio: Distribuidora Andina\nPortal entre empresas (B2B): las ferreterías hacen pedidos al por mayor. Caso didáctico con condiciones supuestas.\nCatálogo Pedidos Inventario Sistemas externos\nPasarela de pagos: autoriza o rechaza cobros.\nProductos, precios y Recibe el pedido, controla Lleva las existencias y\ndisponibilidad que su estado y decide si se reserva unidades para ERP contable: sistema de la empresa que lleva la\nconsultan las ferreterías. confirma. cada pedido. contabilidad y recibe las facturas.\nPagos Facturación Notificaciones Supuestos del escenario\n• Un solo equipo desarrolla y opera el portal.\nSolicita a la pasarela de Emite la factura del Avisa al cliente por correo\npagos la autorización del pedido confirmado y la los cambios de su pedido. • Las versiones se publican en conjunto.\ncobro. envía al ERP.\n• Ninguna capacidad necesita, por ahora, más\nrecursos que las demás.\nEl caso permite comparar cómo cada alternativa afecta las mismas capacidades y reglas.\nVigilada Mineducación Fundamentos 5",
+      "table_text": ""
+    },
+    {
+      "page_num": 6,
+      "text": "Reglas del negocio y ciclo del pedido\nLas reglas establecen condiciones del negocio. El diseño debe protegerlas ante concurrencia y fallos.\nEstados del pedido\nUn pedido debe tener al menos un producto.\nR1\nResponsable: Pedidos\nRecibido Reservado Confirmado\nInventario nunca reserva más unidades de las que existen.\nR2\nResponsable: Inventario pago rechazado o reserva\nvencida\nsin existencias\nAl confirmar, el pedido requiere una reserva vigente asegurada\nRechazado\nR3 y una autorización de pago válida.\nResponsables: Pedidos, Inventario y Pagos\nLa factura se emite después de confirmar el pedido y se registra Tolerancia\nR4 en el ERP.\nResponsable: Facturación Aviso: tolera demora. Pago incierto: pendiente de verificación.\nLa autorización retiene fondos. La captura efectúa el cobro. Este caso exige autorización antes de confirmar.\nVigilada Mineducación Fundamentos 6",
+      "table_text": ""
+    },
+    {
+      "page_num": 7,
+      "text": "01\nDespliegue\n¿Qué partes del sistema se construyen, publican y ejecutan juntas? Monolito, monolito\nmodular y microservicios.",
+      "table_text": ""
+    },
+    {
+      "page_num": 8,
+      "text": "Unidad de despliegue\nEs la pieza de software que se construye, se publica y se pone en ejecución como un todo.\nPuede ser un ejecutable, un paquete web o una imagen de\ncontenedor. Su límite indica qué componentes se versionan y Se publica junto\npublican juntos.\nEl artefacto incluye todos sus componentes, aunque solo uno haya\ncambiado.\nSi corregir Facturación obliga a publicar también Catálogo, ambas\ncapacidades comparten una unidad de despliegue. Dos servicios\npueden publicar por separado aunque se ejecuten en el mismo\nFallo del proceso\nservidor.\nUn fallo que termina un proceso afecta a sus componentes. Otras\nUn proceso es una ejecución con memoria propia. Entre procesos se\nréplicas pueden seguir atendiendo.\nusa comunicación remota o entre procesos (IPC). Las llamadas por\nred necesitan tratar tiempos de espera y resultados inciertos.\nEscala junto\nEn el monolito se replica la aplicación completa. El aislamiento de\nrecursos depende de su ejecución.\nUnidad de despliegue y proceso son conceptos distintos. En este caso, cada réplica del monolito usa un proceso.\nVigilada Mineducación Despliegue 8",
+      "table_text": ""
+    },
+    {
+      "page_num": 9,
+      "text": "Llamada local y llamada remota\nLa diferencia que más cambia el diseño: comunicarse dentro del mismo proceso o a través de la red.\nUn solo proceso Proceso A Proceso B\ninvocación en memoria\nPedidos Inventario Pedidos Inventario\nmensaje por la red\nAspecto Llamada local Llamada remota\nEvita el transporte de red. Ejecutar el código también\nLatencia Añade transporte, serialización y espera del receptor\ntarda\nPuede lanzar excepciones, bloquearse o terminar el\nFallos Añade pérdida de conexión y fallos parciales\nproceso\nPuede devolver un resultado o una excepción si la\nIncertidumbre Un timeout puede dejar incierto si el receptor terminó la operación\nejecución continúa\nDatos Se pasan objetos en memoria Se convierten a texto o binario para viajar y se reconstruyen al llegar\nPuede compartir transacción si usa el mismo recurso y\nTransacción Compartir atomicidad requiere coordinación adicional\ncontexto\nVigilada Mineducación Despliegue 9",
+      "table_text": "Aspecto | Llamada local | Llamada remota\nLatencia | Evita el transporte de red. Ejecutar el código también\ntarda | Añade transporte, serialización y espera del receptor\nFallos | Puede lanzar excepciones, bloquearse o terminar el\nproceso | Añade pérdida de conexión y fallos parciales\nIncertidumbre | Puede devolver un resultado o una excepción si la\nejecución continúa | Un timeout puede dejar incierto si el receptor terminó la operación\nDatos | Se pasan objetos en memoria | Se convierten a texto o binario para viajar y se reconstruyen al llegar\nTransacción | Puede compartir transacción si usa el mismo recurso y\ncontexto | Compartir atomicidad requiere coordinación adicional\n"
+    },
+    {
+      "page_num": 10,
+      "text": "Tres formas de agrupar el despliegue\nCambia dónde está el límite de despliegue y qué tan estrictos son los límites internos.\nAPI API API\nAPI API API\nMonolito Monolito modular Microservicios\nServicios que se publican por separado,\nUna sola unidad de despliegue. Los Una sola unidad de despliegue dividida en\nencapsulan capacidades de negocio y controlan\ncomponentes se llaman entre sí en memoria. módulos con fronteras explícitas: cada módulo\nsus datos. Colaboran mediante contratos\nPuede estar bien o mal organizado por dentro. expone un contrato y es dueño de sus datos.\nremotos.\nEl monolito modular es una forma de monolito. La elección depende de los requisitos y del costo operativo.\nVigilada Mineducación Despliegue 10",
+      "table_text": ""
+    },
+    {
+      "page_num": 11,
+      "text": "Monolito\nToda la aplicación se construye, publica y ejecuta como una sola unidad.\nAplicación: una sola publicación\nCómo funciona\nCatálogo Pedidos\n• En el modelo mostrado, las capacidades comparten proceso\ny se llaman mediante métodos o funciones.\n• La aplicación puede utilizar una o varias bases de datos.\nFerretería Inventario Pagos\nCada recurso conserva sus límites transaccionales.\nBase de datos\nnavegador\n• El código puede organizarse por capas técnicas o por\ncapacidades de negocio.\nFacturación Notificaciones\nOrganización interna\nllamadas locales entre componentes\nEl monolito define el despliegue. La organización interna del\ncódigo depende del diseño.\nUna sola publicación simplifica la operación, pero también vincula las versiones y el escalado de sus componentes.\nVigilada Mineducación Despliegue 11",
+      "table_text": ""
+    },
+    {
+      "page_num": 12,
+      "text": "Fortalezas y riesgos del monolito\nEl monolito simplifica el despliegue. Su tamaño y sus dependencias internas pueden dificultar los cambios.\nFortalezas Riesgos\nPublicación: un artefacto principal por versión y una secuencia de Acoplamiento: las dependencias sin control amplían el impacto de\ndespliegue común. los cambios.\nTransacción local: pedido y reserva pueden guardarse juntos si Publicación conjunta: un fallo en las pruebas de Notificaciones\nparticipan en el mismo recurso transaccional. puede retrasar una mejora en Pedidos.\nDepuración: las llamadas internas se siguen en el mismo proceso. Fallo compartido: terminar una réplica interrumpe todas sus\ncapacidades.\nComunicación local: evita transporte de red entre componentes,\naunque siguen existiendo excepciones y bloqueos. Escalado completo: más consultas a Catálogo pueden exigir replicar\ntambién Facturación.\nLa modularidad reduce el acoplamiento interno. La publicación y el escalado conjuntos siguen siendo compromisos del monolito.\nVigilada Mineducación Despliegue 12",
+      "table_text": ""
+    },
+    {
+      "page_num": 13,
+      "text": "Cómo escala un monolito\nPuede aumentar recursos o ejecutar varias réplicas. En este modelo, cada réplica contiene toda la aplicación.\nEscalar es atender más carga\nAplicación\ncopia 1\nEscalado vertical: aumentar CPU o memoria de la instancia,\nBase de datos hasta los límites del equipo o del proveedor.\nEscalado horizontal:añadir réplicas y repartir solicitudes\nClientes Balanceador de Aplicación con un balanceador.\ncarga copia 2\nEstado compartido: las réplicas necesitan una estrategia\npara sesiones y otros datos. Puede usarse un almacén\ncompartido o sesiones sin estado en el servidor.\nAlmacén de\nsesiones\nLímite: la base de datos, las conexiones o una integración\nAplicación\ncopia 3 externa pueden convertirse en el cuello de botella.\nLa capacidad debe verificarse con carga representativa. Añadir réplicas no elimina los cuellos de botella compartidos.\nVigilada Mineducación Despliegue 13",
+      "table_text": ""
+    },
+    {
+      "page_num": 14,
+      "text": "Monolito sin límites: la gran bola de lodo\nBig ball of mud: sistema en el que cualquier parte usa cualquier otra parte y cualquier tabla.\nSíntomas\nPedidos\nCatálogo\nInventario\n• Facturación lee directamente las tablas de Inventario.\n• Las carpetas separan archivos, pero cualquier clase importa a cualquier\notra.\n• Nadie puede decir qué parte es dueña de un dato.\nFacturación\nPagos\n• Agregar una regla de reservas obliga a modificar Catálogo y Facturación.\nNotificaciones\nEjemplo\nInventario renombra una columna de existencias. Todo compila, pero\nFacturación falla en producción porque consultaba esa columna por su\ntablas sin dueño cuenta.\nSeparar en carpetas no crea modularidad. La crean las reglas sobre quién puede usar qué.\nVigilada Mineducación Despliegue 14",
+      "table_text": "\nPa\n"
+    },
+    {
+      "page_num": 15,
+      "text": "Monolito modular\nUna sola unidad de despliegue, dividida por dentro en módulos con fronteras que se respetan.\nPedidos usa la API de Inventario\nUna unidad de despliegue\nPedidos Inventario Pagos\nAPI pública API pública API pública\nImplementación oculta Implementación oculta Implementación oculta\nUn módulo por capacidad Contrato público Datos propios\nAgrupa operaciones y datos relacionados con Otros módulos usan operaciones expuestas y Cada tabla tiene un módulo dueño. Los demás\nuna responsabilidad del negocio. Las capas sus garantías. Cambiar esas garantías exige piden los datos por el contrato, nunca\ntécnicas pueden existir dentro del módulo. revisar a los consumidores. consultando la tabla.\nCohesión: responsabilidades relacionadas dentro del módulo. Acoplamiento: dependencias entre módulos.\nVigilada Mineducación Despliegue 15",
+      "table_text": ""
+    },
+    {
+      "page_num": 16,
+      "text": "El contrato de un módulo\nEs el acuerdo público que dice qué ofrece un módulo, qué recibe, qué devuelve y qué garantiza.\nContrato de Inventario\nQué tiene un buen contrato\nReservar unidades Propósito: ofrece operaciones del negocio y oculta tablas y clases\nRecibe pedido, producto, cantidad y clave de solicitud. Devuelve internas.\nuna reserva con vencimiento o un rechazo. Repetir la solicitud\nResultados: define éxito, rechazo y errores que el consumidor debe\nconserva el resultado.\ntratar.\nLiberar reserva Garantías: especifica consistencia, atomicidad e idempotencia cuando\nRecibe el identificador de la reserva. Confirma la liberación, sean necesarias.\naunque ya estuviera liberada.\nEvolución: prioriza cambios compatibles. Una versión nueva hace falta\ncuando el contrato cambia de forma incompatible.\nConsultar disponibilidad\nConcurrencia:consultar disponibilidad no garantiza que esas unidades\nRecibe un producto. Devuelve las unidades libres en ese momento. sigan libres al reservar.\nLa reserva debe comprobar y descontar disponibilidad de forma atómica para impedir que dos pedidos usen las mismas unidades.\nVigilada Mineducación Despliegue 16",
+      "table_text": ""
+    },
+    {
+      "page_num": 17,
+      "text": "Propiedad de datos en el monolito modular\nCada módulo controla sus datos, aunque varios módulos compartan el mismo motor de base de datos.\nPedidos Inventario Pagos\nReglas de propiedad\nPropiedad: cada tabla tiene un módulo responsable. Los demás acceden\nmediante su contrato.\nSeparación:esquemas o prefijos identifican al dueño. Permisos y\npruebas ayudan a impedir accesos indebidos.\nTransacción compartida: varios módulos pueden participar si el diseño\ncomparte recurso, conexión y contexto transaccional.\nCosto: coordinar esa transacción acopla a los módulos. Compartir\nesquema pedidos esquema inventario esquema pagos\nproceso o motor, por sí solo, no aporta atomicidad.\nUn solo motor de base de datos\nExtraer un módulo exige revisar los contratos y las transacciones compartidas, además de separar sus tablas.\nVigilada Mineducación Despliegue 17",
+      "table_text": ""
+    },
+    {
+      "page_num": 18,
+      "text": "Cómo comprobar que la modularidad es real\nLa modularidad se demuestra con evidencia en el código, no con el nombre de las carpetas.\nSeñales de un límite efectivo Señales de un límite roto\n• Cada módulo expone una API pública por capacidad de • Pedidos importa clases internas de Inventario.\nnegocio.\n• Varios módulos escriben en las mismas tablas.\n• Las dependencias entre módulos son pocas, declaradas y sin\n• Cada cambio obliga a tocar varios módulos sin razón de\nciclos.\nnegocio.\n• Cada tabla tiene un módulo dueño.\n• Hay ciclos: A usa a B y B usa a A.\n• Hay pruebas que verifican los contratos y las reglas de\ndependencia.\nRevisión: inspeccionar imports, accesos a tablas y cambios reales. Una regla interna de reservas debería afectar a Inventario. Cambiar la garantía de\nreserva puede exigir ajustes en Pedidos.\nLos límites reducen el impacto del cambio. Una modificación del contrato puede afectar a varios módulos.\nVigilada Mineducación Despliegue 18",
+      "table_text": ""
+    },
+    {
+      "page_num": 19,
+      "text": "Microservicios\nEl sistema se divide en servicios que se despliegan por separado y colaboran a través de la red.\nPedidos Qué define a un microservicio\nDatos\ndespliegue propio\nCapacidad de negocio: representa algo que el negocio reconoce, como\npagos o inventario. No una tabla ni una entidad suelta.\nDespliegue independiente: Pagos publica una nueva versión sin\ncoordinar con Pedidos.\nInventario\nCliente\nDatos\ndespliegue propio Datos propios: cada servicio controla el acceso a su información.\nvía API\nComunicación remota: las partes conversan por HTTP, por llamadas a\nprocedimiento remoto (RPC) o por mensajes.\ncontratos remotos\nPagos\nDatos\ndespliegue propio\nLa independencia de despliegue es lo que define a un microservicio. El tamaño no.\nVigilada Mineducación Despliegue 19",
+      "table_text": ""
+    },
+    {
+      "page_num": 20,
+      "text": "Beneficios y costos de los microservicios\nLa autonomía requiere contratos estables, aislamiento de recursos y capacidad para operar el sistema distribuido.\nLo que se puede ganar Lo que cuesta cruzar la red\nAutonomía de publicación: cada equipo libera a su ritmo, si los contratos Red: latencia, pérdida de conexión y resultados inciertos. Cada llamada\nson estables. necesita un tiempo máximo de espera.\nEscalado selectivo: más copias solo del servicio con más carga. Resiliencia: reintentos limitados e idempotencia. Un interruptor de\ncircuito suspende llamadas a una dependencia que falla.\nAislamiento de fallos: si Notificaciones cae, los pedidos siguen, siempre\nque nadie dependa de él para responder. Contratos: cambios compatibles entre versiones.\nTecnología por servicio: cada servicio puede usar el lenguaje o la base de Observabilidad: registros correlacionados, métricas y trazas que\ndatos que más le convenga. conecten servicios.\nOperación: automatizar despliegues y recuperación.\nLa incertidumbre del pago también existe en un monolito cuando este llama a una pasarela externa.\nVigilada Mineducación Despliegue 20",
+      "table_text": ""
+    },
+    {
+      "page_num": 21,
+      "text": "Datos en microservicios\nCada servicio es el único que accede a sus datos. Los demás los piden por su contrato o guardan una copia propia.\nQué implica\npide por la API\nPedidos Inventario\nservicio servicio Acceso: Inventario controla sus tablas. Otros servicios usan su API o\nproyecciones propias.\nInfraestructura: pueden compartir servidor de base de datos con\nesquemas y credenciales separados. Eso comparte también recursos y\nposibles fallos.\nConsultas: un reporte combina APIso usa un modelo de lectura\nalimentado con eventos.\nlectura directa prohibida Proyecciones: las copias pueden quedar atrasadas hasta procesar los\nDatos de\ncambios pendientes.\nInventario\nSi dos servicios comparten tablas, ninguno puede cambiar su modelo de datos sin coordinar con el otro.\nVigilada Mineducación Despliegue 21",
+      "table_text": ""
+    },
+    {
+      "page_num": 22,
+      "text": "Antipatrón: el monolito distribuido\nServicios en procesos separados que requieren cambios o despliegues coordinados por su acoplamiento.\ncadena de llamadas síncronas\nSíntomas\nPedidos Inventario Pagos\nservicio servicio servicio • Publicar un servicio obliga a actualizar otros a la vez.\n• Varios servicios leen y escriben tablas sin un dueño definido.\n• Una cadena síncrona propaga una falla y no tiene alternativas de\nrespuesta.\n• Los cambios atraviesan servicios porque sus límites no siguen\nresponsabilidades del negocio.\nBase de datos\ncompartida sin dueños\nPor qué ocurre\nse publican juntos Dividir por capas técnicas o por tablas en lugar de por capacidades de\nnegocio.\nUna llamada síncrona entre servicios es válida. El problema aparece cuando las dependencias impiden su autonomía.\nVigilada Mineducación Despliegue 22",
+      "table_text": ""
+    },
+    {
+      "page_num": 23,
+      "text": "Transacciones que cruzan servicios\nUna transacción local protege los cambios que participan en ella. Una llamada a otro servicio queda fuera de ese alcance.\nMonolito: una transacción local Microservicios: una transacción por servicio\nPedidos Inventario Pagos\nPedido: Reservado Reserva: 5 unidades\nBD BD BD\nAmbos cambios se guardan, o ninguno.\nInventario ya reservó y Pagos rechaza: ¿quién deshace qué?\nACID: atomicidad, todo o nada. Consistencia, respeta restricciones definidas. Aislamiento, controla interferencias según el nivel elegido. Durabilidad,\nconserva cambios confirmados ante los fallos cubiertos.\nEl commit en dos fases puede coordinar recursos compatibles, pero aumenta coordinación y bloqueo ante fallos. Una saga coordina transacciones\nlocales con estados intermedios y compensaciones.\nVigilada Mineducación Despliegue 23",
+      "table_text": ""
+    },
+    {
+      "page_num": 24,
+      "text": "Saga\nUna secuencia de transacciones locales. Si un paso falla, se ejecutan compensaciones sobre los pasos ya hechos.\nCamino exitoso\n1 2 3\nPedidos Inventario Pagos Pedidos\npedido pendiente reserva local registra autorización pedido confirmado\nSi Pagos rechaza\nPedidos Inventario Pagos\npedido rechazado libera la reserva pago rechazado\ncompensación\nTransacción local Compensación Coordinación\nCada paso confirma datos locales. La pasarela Acción que revierte un efecto: liberar una Los pasos se encadenan con eventos o con un\nexterna queda fuera de esa transacción. reserva, cancelar una autorización o coordinador. Se estudia en la dimensión de\nreembolsar un cobro. colaboración.\nVigilada Mineducación Despliegue 24",
+      "table_text": ""
+    },
+    {
+      "page_num": 25,
+      "text": "Compensaciones y estados intermedios\nUna saga no ofrece el aislamiento de una transacción ACID, y eso tiene consecuencias de diseño.\nLas compensaciones también\nCompensar no es borrar Los estados intermedios se ven\nfallan\nUna compensación registra una nueva Liberar una reserva puede fallar si Mientras Pagos decide, otra consulta ve\nacción. Cancelar una autorización libera Inventario está caído. Se reintenta, se unidades reservadas para un pedido\nla retención. Reembolsar devuelve un registra el avance de la saga y, si se aún sin confirmar. Por eso se usan\ncobro. Un correo enviado no se retira, agotan los intentos, una persona revisa estados explícitos, como \"pendiente de\npero puede enviarse una corrección. el caso. pago\".\nLas compensaciones deben admitir reintentos. Un timeout exige verificar el resultado antes de repetir una operación con efectos externos.\nVigilada Mineducación Despliegue 25",
+      "table_text": ""
+    },
+    {
+      "page_num": 26,
+      "text": "Comparación de las tres alternativas\nUna vista de conjunto de los mecanismos y de su costo principal.\nCriterio Monolito Monolito modular Microservicios\nUnidades de despliegue Una Una Una por servicio\nLlamadas locales. Las restricciones Llamadas locales mediante contratos Llamadas remotas a través de\nComunicación interna\ndependen del diseño de módulos contratos\nCompartidos; el dueño depende del Un servicio dueño por conjunto de\nDatos Un módulo dueño por tabla\ndiseño datos\nLocales por servicio. Sagas u otra\nTransacciones Locales Locales, si el diseño lo permite\ncoordinación entre servicios\nEscalado Aplicación completa Aplicación completa Por servicio, si se diseña para ello\nCosto principal Acoplamiento cuando crece Disciplina para respetar límites Operación de un sistema distribuido\nComparación cualitativa: el resultado real depende de cómo se implemente cada opción.\nVigilada Mineducación Despliegue 26",
+      "table_text": "Criterio | Monolito | Monolito modular | Microservicios\nUnidades de despliegue | Una | Una | Una por servicio\nComunicación interna | Llamadas locales. Las restricciones\ndependen del diseño | Llamadas locales mediante contratos\nde módulos | Llamadas remotas a través de\ncontratos\nDatos | Compartidos; el dueño depende del\ndiseño | Un módulo dueño por tabla | Un servicio dueño por conjunto de\ndatos\nTransacciones | Locales | Locales, si el diseño lo permite | Locales por servicio. Sagas u otra\ncoordinación entre servicios\nEscalado | Aplicación completa | Aplicación completa | Por servicio, si se diseña para ello\nCosto principal | Acoplamiento cuando crece | Disciplina para respetar límites | Operación de un sistema distribuido\n"
+    },
+    {
+      "page_num": 27,
+      "text": "Criterios de selección\nLa selección compara requisitos medibles, límites del negocio y capacidad operativa del equipo.\nCondición observada Opción a evaluar Razón\nAlcance acotado, un equipo y poca necesidad de\nMonolito Despliegue y coordinación sencillos\nseparar\nVarios dominios, un equipo y publicación común Monolito modular Límites internos sin pagar el costo de la red\nUna capacidad necesita escalar o publicarse por\nMicroservicios para esa capacidad Autonomía donde hay una necesidad demostrada\nseparado\nMicroservicios si existen límites de Despliegue independiente con contratos\nVarios equipos se bloquean entre sí al publicar\nnegocio adecuados compatibles y operación preparada\nPoca experiencia operando sistemas distribuidos Monolito o monolito modular El costo operativo puede superar el beneficio\nLa evidencia incluye carga por capacidad, frecuencia de publicación, fallos aceptables y costo de operación.\nVigilada Mineducación Despliegue 27",
+      "table_text": "Condición observada | Opción a evaluar | Razón\nAlcance acotado, un equipo y poca necesidad de\nseparar | Monolito | Despliegue y coordinación sencillos\nVarios dominios, un equipo y publicación común | Monolito modular | Límites internos sin pagar el costo de la red\nUna capacidad necesita escalar o publicarse por\nseparado | Microservicios para esa capacidad | Autonomía donde hay una necesidad demostrada\nVarios equipos se bloquean entre sí al publicar | Microservicios si existen límites de\nnegocio adecuados | Despliegue independiente con contratos\ncompatibles y operación preparada\nPoca experiencia operando sistemas distribuidos | Monolito o monolito modular | El costo operativo puede superar el beneficio\n"
+    },
+    {
+      "page_num": 28,
+      "text": "Árbol de decisión orientativo\nTres preguntas en orden. Si falta evidencia para responder, se mide o se prueba antes de decidir.\nNo\n¿Hay responsabilidades del negocio con límites útiles? Monolito Uso\nLa guía orienta la\nSí\nevaluación. Antes de\nextraer un servicio se\nNo\n¿Alguna capacidad necesita publicarse o escalar de verifican sus datos,\nMonolito modular\ncontratos, transacciones,\nforma independiente?\ntiempos de respuesta y\ncosto operativo.\nSí\nSí\n¿El equipo puede operar, monitorear y recuperar\nMicroservicios para esa capacidad\nservicios distribuidos?\nNo\nMonolito modular, y preparar la operación antes de extraer\nVigilada Mineducación Despliegue 28",
+      "table_text": ""
+    },
+    {
+      "page_num": 29,
+      "text": "Evolución: extraer solo lo que se justifica\nUn módulo puede convertirse en servicio cuando el beneficio supera el costo, sin migrar todo el sistema.\nMonolito modular 1 Delimitar la capacidad y estabilizar su contrato y sus datos.\nPedidos Preparar despliegue, monitoreo, alertas y recuperación del nuevo\n2\nservicio.\ncontrato estable\nInventario 3 Migrar los datos con validación y un plan de retorno.\nCatálogo\nservicio extraído Cambiar llamadas locales por remotas. Definir timeouts,\n4\nPagos reintentos y consistencia.\n5 Retirar el código y las rutas anteriores tras validar la operación.\nFacturación\nDatos\nSeñales que justifican extraer: carga concentrada en una capacidad,\nconflictos persistentes al publicar o necesidad real de aislar fallos. El\nNotificaciones Ejemplo hipotético camino inverso, unir servicios que no aportan autonomía, también es\nválido.\nUn contrato local no se convierte en remoto sin cambios: aparecen fallos parciales, latencia y nuevas necesidades transaccionales.\nVigilada Mineducación Despliegue 29",
+      "table_text": ""
+    },
+    {
+      "page_num": 30,
+      "text": "02\nColaboración\n¿Cómo se piden trabajo las partes del sistema y cómo se informan de lo que ocurrió?\nSolicitudes, eventos y Event-Driven Architecture.",
+      "table_text": ""
+    },
+    {
+      "page_num": 31,
+      "text": "Solicitud y evento: dos formas de colaborar\nPedir que algo se haga y avisar que algo ya pasó son intenciones distintas, con consecuencias distintas.\nSolicitud Evento\n¿reservas 5 unidades? PedidoConfirmado\nFacturación\nPedidos Inventario\nPedidos Canal\nreservado\nNotificaciones\n• En este ejemplo síncrono, Pedidos invoca a Inventario y espera\n• El productor publica sin invocar a cada consumidor.\néxito o rechazo.\n• No espera a que termine cada reacción.\n• Si Inventario no responde, Pedidos trata el timeout y conserva el\npedido pendiente. • Los participantes comparten el contrato del evento.\nUn comando también puede enviarse por una cola y resolverse después. La entrega depende del canal, su persistencia y las suscripciones\nconfiguradas.\nSolicitud y evento describen intención. La espera y el transporte se eligen por separado.\nVigilada Mineducación Colaboración 31",
+      "table_text": ""
+    },
+    {
+      "page_num": 32,
+      "text": "Comunicación síncrona y asíncrona\nLa interacción es síncrona si necesita una respuesta para continuar. En una interacción asíncrona, esa respuesta puede\nllegar después.\nSíncrona Asíncrona\nPedidos Pagos Pedidos Canal duradero Notificaciones\ncontinúa tras aceptar el envío procesa cuando puede\nPedidos espera el resultado\n• Pedidos necesita el resultado para continuar el flujo. • Con un canal duradero, el mensaje permanece hasta su procesamiento\no hasta que venza la retención configurada.\n• Una respuesta tardía o ausente requiere tratar el timeout.\n• El emisor puede esperar la aceptación del brokersin esperar al\n• La espera lógica puede implementarse sin bloquear un hilo.\nconsumidor.\n• La durabilidad y los reintentos requieren configuración.\nUn evento puede procesarse síncronamente dentro del mismo proceso. Un comando puede viajar por una cola. El uso de async/await tampoco convierte por sí solo\nla interacción en asíncrona.\nLa confirmación necesita conocer el pago. Puede esperar su respuesta o mantener el pedido pendiente hasta recibir el resultado.\nVigilada Mineducación Colaboración 32",
+      "table_text": ""
+    },
+    {
+      "page_num": 33,
+      "text": "Event-Driven Architecture\nArquitectura orientada a eventos: las partes colaboran publicando hechos y reaccionando a los hechos que les interesan.\nFacturación\nconsumidor\nPedidoConfirmado\nPedidos Broker\nevento Notificaciones\nproductor canal de eventos\nconsumidor\nSe suscribe sin modificar a\nConsumidor futuro\nPedidos.\nProductor Evento Broker Consumidor\nParte donde ocurre el hecho. Registro de un hecho ocurrido. El Intermediario que enruta y, Reacciona según su\nPublica su representación según consumidor puede rechazar un según su configuración, responsabilidad: Facturación\nun contrato. El transporte puede mensaje inválido, pero ese conserva y entrega mensajes. emite la factura y Notificaciones\nrepetir el envío. rechazo no revierte el hecho. EDA también puede usar eventos envía el correo.\nlocales sin broker.\nAgregar un consumidor no exige cambiar al productor si el contrato y los datos del evento ya permiten la nueva reacción.\nVigilada Mineducación Colaboración 33",
+      "table_text": ""
+    },
+    {
+      "page_num": 34,
+      "text": "Anatomía de un evento\nUn evento es un mensaje con estructura. Cada campo responde a una necesidad de quien lo recibe.\nEvento de ejemplo\nPor qué existe cada campo\nIdentificador del evento evt-7f3a Tipo en pasado: PedidoConfirmado expresa un hecho.\nIdentificador: permite reconocer reentregasdel mismo evento.\nTipo PedidoConfirmado\nMomento: diferencia cuándo ocurrió de cuándo se procesó.\nMomento del hecho 13/10/2026, 10:42 Pedido: identifica la entidad y puede usarse como clave de partición. El orden\nrequiere garantías del canal.\nPedido 1045\nDatos: incluyen lo necesario, con unidades y moneda cuando corresponda.\nVersión: identifica el formato. La compatibilidad exige acordar cómo evolucionan\nCliente Ferretería El Tornillo\nsus campos.\nTotal y moneda COP 2.350.000\nVersión del contrato 2\nUn evento es inmutable: si algo cambió después, se publica un evento nuevo. Nunca se edita el anterior.\nVigilada Mineducación Colaboración 34",
+      "table_text": ""
+    },
+    {
+      "page_num": 35,
+      "text": "Comando, evento y consulta\nTres tipos de mensaje con intenciones distintas. El nombre del mensaje debe dejar clara su intención.\nPide una acción a un destinatario concreto, que puede aceptarla o\nComando \"Haz esto\" rechazarla.\nEjemplo: ReservarInventario\nComunica un hecho que ya ocurrió. Cada interesado decide qué\nEvento \"Esto pasó\" hacer con él.\nEjemplo: InventarioReservado\nPide información sin cambiar el estado del sistema.\nConsulta \"Dime esto\"\nEjemplo: ConsultarEstadoPedido\nUn consumidor puede reaccionar a un evento enviando un comando: Pagos recibe InventarioReservadoy solicita el cobro a la pasarela.\nVigilada Mineducación Colaboración 35",
+      "table_text": ""
+    },
+    {
+      "page_num": 36,
+      "text": "El broker y las formas de suscripción\nEl broker recibe, guarda y entrega mensajes. La forma de suscribirse define quién recibe cada uno.\nTema o cola Suscripción Confirmación (ack) Retención\nCanal con nombre donde se Registro de un consumidor En colas, el ackconfirma el Tiempo durante el cual el broker\npublican los mensajes. interesado en un tema. procesamiento. Sin ackpuede conserva los mensajes.\nhaber reentrega.\nSuscripciones independientes Consumidores competidores\nFacturación, copia 1\nFacturación\nPedidos Tema pedidos Cola de Facturación Facturación, copia 2\nNotificaciones\nFacturación, copia 3\nCada suscripción recibe los eventos que le corresponden según filtros, Las instancias compiten por el trabajo de una misma cola. Cada entrega se\nretención y configuración. asigna a una instancia, aunque un fallo puede provocar reentregas.\nEn un diagrama, dos flechas desde una cola no significan lo mismo que dos suscripciones: hay que indicar cuál de los dos casos es.\nVigilada Mineducación Colaboración 36",
+      "table_text": ""
+    },
+    {
+      "page_num": 37,
+      "text": "Topología broker y topología mediador\nDos formas de organizar con eventos un flujo de varios pasos: sin coordinador o con un coordinador.\nTopología broker Topología mediador\nPedidos publica PedidoRecibido\nInventario\n1\nInventario reserva y publica InventarioReservado\nMediador 2\nPedidoRecibido guarda el estado del Pagos\nproceso\nPagos autoriza y publica PagoAutorizado\n3\nPedidos confirma el pedido\nPedidos\nNadie dirige el flujo: cada parte sabe a qué evento reaccionar y qué Recibe el evento inicial, envía cada paso, evalúa cada resultado y decide\nevento publicar. El brokersolo transporta. qué sigue, incluidas las compensaciones.\nEl brokertransporta mensajes. El mediador conoce el proceso y decide qué paso debe ejecutarse a continuación.\nVigilada Mineducación Colaboración 37",
+      "table_text": ""
+    },
+    {
+      "page_num": 38,
+      "text": "Coreografía y orquestación\nLos dos estilos de coordinación que aplican a cualquier flujo de varios pasos, incluidas las sagas.\nAspecto Coreografía Orquestación\nDónde vive el flujo Repartido entre los participantes En un coordinador central\nRelación con las topologías Suele implementarse con la topología broker Suele implementarse con la topología mediador\nPuede reconstruirse con eventos correlacionados o\nConocer el estado de un pedido Se consulta en el coordinador\nuna proyección de seguimiento\nAgregar o cambiar un paso Exige modificar a los participantes afectados Se cambia principalmente el coordinador\nFallos y compensaciones Cada participante reacciona a los eventos de fallo El coordinador decide y ordena las compensaciones\nConcentra coordinación. Necesita estado duradero y\nRiesgo principal Flujo difícil de seguir cuando crece\nrecuperación ante fallos\nCoreografía distribuye las reacciones. Orquestación centraliza la secuencia. Ambas necesitan seguimiento y recuperación.\nVigilada Mineducación Colaboración 38",
+      "table_text": "Aspecto | Coreografía | Orquestación\nDónde vive el flujo | Repartido entre los participantes | En un coordinador central\nRelación con las topologías | Suele implementarse con la topología broker | Suele implementarse con la topología mediador\nConocer el estado de un pedido | Puede reconstruirse con eventos correlacionados o\nuna proyección de seguimiento | Se consulta en el coordinador\nAgregar o cambiar un paso | Exige modificar a los participantes afectados | Se cambia principalmente el coordinador\nFallos y compensaciones | Cada participante reacciona a los eventos de fallo | El coordinador decide y ordena las compensaciones\nRiesgo principal | Flujo difícil de seguir cuando crece | Concentra coordinación. Necesita estado duradero y\nrecuperación ante fallos\n"
+    },
+    {
+      "page_num": 39,
+      "text": "Consistencia eventual\nLas copias reflejan los cambios con retraso. Con entrega y procesamiento correctos, convergen si cesan las actualizaciones.\nCómo se maneja\nCatálogo: aún muestra\nInventario: 0 unidades Uso aceptable: información aproximada, como disponibilidad en el catálogo.\n1\nEl negocio define la demora tolerable.\nevento en camino\nProtección de R2:Inventario comprueba y reserva de forma atómica en sus\ndatos autorizados. Leer primero y escribir después permite carreras.\nfuente de verdad proyección\nSeguimiento: medir el retraso y recuperar mensajes pendientes.\nProyección: copia de datos organizada para leer rápido, que se actualiza a\nInterfaz:mostrar estados pendientes cuando el proceso aún no ha\npartir de eventos.\nterminado.\nUnos segundos después, el catálogo recibe el evento y también muestra 0.\nLa diferencia fue temporal.\nLa convergencia requiere procesar los cambios pendientes. Un mensaje perdido o un consumidor detenido puede impedirla.\nVigilada Mineducación Colaboración 39",
+      "table_text": ""
+    },
+    {
+      "page_num": 40,
+      "text": "Garantías de entrega y orden\nLas garantías tienen un alcance y dependen del productor, el canal y el consumidor.\nGarantía Qué significa Riesgo Qué exige al diseño\nA lo sumo una vez El mensaje se entrega una vez o se pierde Pérdida de mensajes Usarla solo con datos prescindibles\nReentregaposible hasta confirmar, dentro\nAl menos una vez Duplicados Consumidores idempotentes\nde la política de retención y reintentos\nEfecto único dentro del alcance Creer que cubre cobros, correos o Idempotencia en todo efecto fuera\nExactamente una vez\ntransaccional que ofrece la tecnología llamadas externas del broker\nOrden de los mensajes\nEn registros particionados, el orden suele limitarse a una partición. Usar pedidoId como clave ayuda a reunir sus eventos, pero también hay que preservar el\norden al publicar. Reintentos y procesamiento paralelo pueden alterar el orden de los efectos. Una secuencia o versión permite detectar eventos atrasados.\nUna garantía dentro del brokerno cubre automáticamente un cobro o correo externo. Ese efecto necesita protección propia.\nVigilada Mineducación Colaboración 40",
+      "table_text": "Garantía | Qué significa | Riesgo | Qué exige al diseño\nA lo sumo una vez | El mensaje se entrega una vez o se pierde | Pérdida de mensajes | Usarla solo con datos prescindibles\nAl menos una vez | Reentregaposible hasta confirmar, dentro\nde la política de retención y reintentos | Duplicados | Consumidores idempotentes\nExactamente una vez | Efecto único dentro del alcance\ntransaccional que ofrece la tecnología | Creer que cubre cobros, correos o\nllamadas externas | Idempotencia en todo efecto fuera\ndel broker\n"
+    },
+    {
+      "page_num": 41,
+      "text": "Idempotencia\nUna operación es idempotente si ejecutarla dos o más veces produce el mismo efecto que ejecutarla una sola vez.\nCómo se logra\nCobrarPedido1045 Cobra\nEfecto local: registrar el ID del mensaje y el cambio en la misma\ntransacción, con unicidad para impedir procesamiento concurrente\nduplicado.\nOperación: volver a establecer el mismo estado puede ser idempotente si\nCobrarPedido1045\nIgnora tampoco repite eventos u otros efectos.\nduplicado\nPago externo: reutilizar la misma clave en los reintentos de una solicitud\ny respetar el alcance y vencimiento que ofrece la pasarela.\n¿Ya procesé este identificador?\nCon la garantía \"al menos una vez\", recibir duplicados no es una falla rara: es\nun comportamiento esperado.\nUn ID nuevo en cada reintento impide reconocer la misma solicitud. La clave debe mantenerse estable para esa operación.\nVigilada Mineducación Colaboración 41",
+      "table_text": ""
+    },
+    {
+      "page_num": 42,
+      "text": "El problema de la escritura dual\nGuardar el cambio y publicar el evento son escrituras separadas si no existe una transacción que coordine ambos recursos.\nGuardar primero, publicar después Publicar primero, guardar después\nPedidos Broker Pedidos Broker\nPedido confirmado Sin cambios\n1. guarda 2. falla antes de publicar 1. publica 2. falla al guardar\nEl pedido queda confirmado, pero Facturación nunca se entera: la\nSe factura y se notifica un pedido que nunca quedó confirmado.\nfactura no se emite.\nEl fallo entre las dos escrituras puede dejar el cambio sin evento o un evento sin el cambio correspondiente.\nVigilada Mineducación Colaboración 42",
+      "table_text": ""
+    },
+    {
+      "page_num": 43,
+      "text": "Transactional Outbox\nEl cambio de negocio y el evento se guardan en la misma transacción local. Un publicador los envía después.\n1. Misma transacción local\n2. lee pendientes 3. publica\nPublicador Consumidores\nBroker\nproceso aparte idempotentes\nTabla pedidos: 1045 Tabla outbox:\nconfirmado PedidoConfirmadopendiente\n4. marca como enviado\nQué resuelve Qué no resuelve Qué exige\nEl evento pendiente queda asociado al cambio Si el publicador se interrumpe después de Consumidores idempotentes, reintentos,\nconfirmado. El publicador puede enviarlo al enviar y antes de marcar, reenviará el evento. monitoreo del atraso y limpieza de registros\nrecuperarse la comunicación. La publicación es \"al menos una vez\". enviados. Si importa el orden, debe\nconservarse por entidad.\nOutbox permite recuperar publicaciones pendientes. La entrega depende de la recuperación del publicador y del canal y puede repetirse.\nVigilada Mineducación Colaboración 43",
+      "table_text": ""
+    },
+    {
+      "page_num": 44,
+      "text": "Reintentos y mensajes fallidos\nCuando un consumidor no logra procesar un mensaje, el diseño decide cuántas veces insistir y qué hacer después.\nConfirmación Decisiones que hay que tomar\nMensaje Consumidor\néxito\nError transitorio: reintentar solo si la operación admite repetición o se\npuede verificar su resultado.\nfalla\nError permanente:corregir datos o contrato antes de reprocesar.\nEspera: aumentar el intervalo y añadir variación aleatoria para evitar\nReintentar\nreintentos simultáneos.\nespera creciente\nMensajes fallidos: apartar los que agotaron intentos, alertar y corregir la\ncausa. Reprocesarlos exige cuidar idempotencia y orden.\nse agotan los intentos\nCola de mensajes fallidos Diagnóstico y reproceso\ndead-letterqueue controlado\nUna cola de mensajes fallidos necesita responsables y seguimiento. Apartar el mensaje no completa el proceso de negocio.\nVigilada Mineducación Colaboración 44",
+      "table_text": ""
+    },
+    {
+      "page_num": 45,
+      "text": "EDA, Event Sourcing y CQRS\nTres ideas que suelen aparecer junto a los eventos, pero que son decisiones independientes.\nEvent Sourcing CQRS Microservicios\nQué es Qué es Qué es\nGuardar el estado como la secuencia Separación de responsabilidades entre Dividir el despliegue en servicios\ncompleta de eventos que lo produjeron, y comandos y consultas. Los modelos de independientes.\nreconstruirlo leyéndolos. escritura y lectura pueden compartir base\nde datos o usar almacenes distintos.\nRelación con EDA Relación con EDA Relación con EDA\nUn sistema puede publicar eventos y Puede usar eventos para actualizar el Los eventos también sirven entre módulos\nguardar su estado en tablas normales. modelo de lectura, pero EDA no lo exige. de un mismo monolito modular.\nCada una se justifica por su propio problema, no por haber elegido eventos.\nVigilada Mineducación Colaboración 45",
+      "table_text": ""
+    },
+    {
+      "page_num": 46,
+      "text": "Cuándo elegir eventos\nAportan cuando el negocio puede separar la operación principal de las reacciones que vienen después.\nAportan valor cuando Exigen evaluar\n• Varias partes deben reaccionar al mismo hecho. • Si el negocio necesita consistencia inmediata entre\ncapacidades.\n• Las reacciones pueden ocurrir después sin afectar el negocio.\n• Cómo seguir el proceso completo de punta a punta.\n• Hay integraciones con ritmos o disponibilidad distintos.\n• Cómo manejar duplicados, orden y reintentos.\n• La carga llega en picos y conviene encolarla.\n• El costo de operar el broker y de observar los flujos.\nEn el caso, reserva y autorización son condiciones de confirmación. Facturación y Notificaciones reaccionan después.\nVigilada Mineducación Colaboración 46",
+      "table_text": ""
+    },
+    {
+      "page_num": 47,
+      "text": "03\nClean Architecture\n¿Qué código conoce a qué código? Proteger las reglas del negocio de los detalles\ntecnológicos.",
+      "table_text": ""
+    },
+    {
+      "page_num": 48,
+      "text": "¿Qué es una dependencia de código?\nEl código A depende del código B cuando A menciona a B: lo importa, lo llama, hereda de él o usa sus tipos.\nimporta\nA B Si B cambia, A puede tener que cambiar o volver a compilarse.\nPolítica Detalle El problema\nReglas del dominio y de la aplicación: Mecanismos para ejecutar esas reglas: el Si R3 vive en el controlador HTTP, una\ncondiciones para confirmar un pedido, framework web, la base de datos, la librería tarea programada o un consumidor de\ncalcular su total o coordinar una operación. de correo, el formato JSON. mensajes podría omitirla. Las entradas\ndeben invocar el mismo caso de uso, que\naplica las reglas del núcleo.\nLo deseable es que los detalles dependan de las políticas, y nunca al revés.\nVigilada Mineducación Dependencias 48",
+      "table_text": ""
+    },
+    {
+      "page_num": 49,
+      "text": "Clean Architecture\nOrganiza el código para que las reglas del negocio queden en el centro y no dependan de herramientas.\nProblema Principio Resultado buscado\nLas reglas terminan cambiando por Las dependencias del código apuntan Las reglas y los casos de uso se pueden\ndecisiones que no son del negocio: hacia las políticas. El centro no conoce ejecutar y probar sin servidor web, sin\nactualizar el framework, cambiar de base nada de lo que está afuera. base de datos y sin framework.\nde datos o rediseñar la pantalla.\nCosto del cambio tecnológico\nCambiar la base de datos exige adaptar consultas y migrar datos. Las reglas se conservan si sus contratos siguen siendo válidos.\nLa regla de dependencia se comprueba en los imports, los tipos y las referencias del código, además de su organización en carpetas.\nVigilada Mineducación Dependencias 49",
+      "table_text": ""
+    },
+    {
+      "page_num": 50,
+      "text": "Los anillos de Clean Architecture\nCada anillo agrupa código con un nivel distinto de cercanía a las reglas del negocio.\nFrameworksy drivers\nEntidades: Reglas del dominio independientes de una operación específica. Ejemplo:\nPedido y sus cambios de estado válidos.\nAdaptadores de interfaz\nCasos de uso\nCasos de uso: Reglas de la aplicación y coordinación de una operación. Ejemplo:\nConfirmarPedido y su política ante fallos.\nEntidades\nAdaptadores de interfaz: Traducen entre el formato de los casos de uso y el de las\nherramientas. Ejemplo: controlador web, repositorio SQL.\nFrameworksy drivers: Herramientas concretas: servidor web, motor de base de\ndatos, broker, librerías. Ejemplo: el motor de base de datos.\nLa posición de una regla depende de su responsabilidad. Clean Architecture admite reglas en entidades y en casos de uso.\nVigilada Mineducación Dependencias 50",
+      "table_text": ""
+    },
+    {
+      "page_num": 51,
+      "text": "La regla de dependencia\nEl código de un anillo interior no puede mencionar nada declarado en un anillo exterior.\nFrameworksy drivers\nCómo se interpreta\nAdaptadores de interfaz\nQué prohíbe: que una entidad importe una clase del ORM (mapeador objeto relacional, la\nCasos de uso librería que convierte objetos en filas), que un caso de uso reciba un objeto de solicitud\nHTTP o que una regla dependa del formato JSON.\nQué permite: que un adaptador conozca al caso de uso y que el caso de uso conozca a las\nentidades.\nEntidades\nLas flechas: representan dependencias del código, no el recorrido de una solicitud en\nejecución.\nNo es una estructura fija: pueden ser tres anillos o cinco, en uno o varios proyectos. Lo\nque no varía es la dirección de las dependencias.\nUna interfaz permite al núcleo pedir una capacidad sin importar la implementación externa que la realiza.\nVigilada Mineducación Dependencias 51",
+      "table_text": ""
+    },
+    {
+      "page_num": 52,
+      "text": "Entidades\nEn este caso, Pedido reúne estado y reglas del dominio. Protege las condiciones que debe cumplir su propio modelo.\nEntidad Pedido\nQué hace a una entidad\nIdentidad pedido 1045\nInvariante:condición que debe cumplir un estado válido del modelo. En R1, el\npedido contiene productos.\nEstado Reservado Identidad: distingue un pedido de otro, aunque cambien sus atributos.\nConfirmación:recibe evidencias de reserva y pago. La entidad no consulta la\nSabe confirmarse, rechazarse, calcular su total pasarela ni Inventario.\nConcurrencia:el caso de uso y la persistencia aseguran que esas evidencias sigan\nsiendo válidas al guardar. La entidad aislada no resuelve esa coordinación.\nProtege productos presentes (R1) y evidencias válidas\nde reserva y autorización al confirmar (R3)\nNo conoce HTTP, SQL ni el framework\nVigilada Mineducación Dependencias 52",
+      "table_text": ""
+    },
+    {
+      "page_num": 53,
+      "text": "Casos de uso\nContienen reglas de la aplicación y coordinan una operación iniciada por un usuario, una tarea o un mensaje.\nCaso de uso ConfirmarPedido\nEntidad o caso de uso\n1 Obtener el pedido y su versión. Si ya terminó, devolver su resultado.\nLa entidad valida su estado. El caso de uso define la secuencia, la\npolítica de fallos y qué debe ocurrir para completar la operación.\nSolicitar autorización a Pagos con una clave estable para sus\n2\nreintentos.\nAbrir transacción local. Inventario valida y asegura la reserva por su\n3\ncontrato.\nPedido valida productos, reserva asegurada y autorización. Confirmar\n4\nsu estado.\nAlcance transaccional\nGuardar pedido y evento en outbox. Confirmar la misma transacción\n5\nlocal.\nPedido, reserva y outbox comparten transacción solo si usan el\nAnte fallo, revertir cambios locales y gestionar la anulación de la\nmismo contexto. La pasarela queda fuera. Un timeout mantiene el\n6\nautorización. pago pendiente de verificación.\nLas reglas de aplicación también son reglas de negocio. La reserva y el pedido necesitan protección contra cambios concurrentes.\nVigilada Mineducación Dependencias 53",
+      "table_text": ""
+    },
+    {
+      "page_num": 54,
+      "text": "Adaptadores de interfaz y frameworks\nLos adaptadores traducen datos. El núcleo conserva las decisiones del negocio y las reglas de la aplicación.\nAdaptadores de interfaz DTO\nObjeto de transferencia de datos: estructura que lleva\nControlador: recibe la solicitud web, valida su formato y la convierte en los\ninformación entre fronteras. Puede representar la entrada o\ndatos que espera el caso de uso.\nsalida de un caso de uso. Evita exponer objetos del ORM o de\nPresentador: convierte el resultado del caso de uso en la respuesta que HTTP al núcleo.\nespera la pantalla o el cliente.\nRepositorio o gateway: convierte el modelo del negocio en tablas, archivos o\nllamadas a otro sistema.\nFrameworks y drivers\nServidor web, ORM, motor de base de datos, cliente del broker.\nSe usan desde los adaptadores y quedan lo más afuera posible.\nUn adaptador puede validar formatos y traducir errores técnicos. La aceptación de un pedido corresponde al núcleo.\nVigilada Mineducación Dependencias 54",
+      "table_text": ""
+    },
+    {
+      "page_num": 55,
+      "text": "Inversión de dependencias\nEl caso de uso invoca un contrato del núcleo. Un adaptador externo implementa la operación de persistencia.\nFlujo de ejecución Dependencias de código (imports)\nnúcleo\nConfirmarPedido\nConfirmarPedido\nPedidoRepository implementa\ninterfaz\nPedidoRepository\nRepositorioSQL\ninterfaz\nRepositorioSQL\nla llamada viaja hacia la base de datos\nEl núcleo declara la interfaz que necesita: El caso de uso solo conoce esa interfaz, El adaptador SQL, que está afuera,\n1 2 3\nPedidoRepository, con operaciones como nunca la clase SQL. implementa la interfaz: su dependencia\nbuscar y guardar. apunta hacia adentro.\nLa ejecución sale hacia la base de datos, pero ningún import del núcleo apunta hacia afuera.\nVigilada Mineducación Dependencias 55",
+      "table_text": ""
+    },
+    {
+      "page_num": 56,
+      "text": "Composición e inyección de dependencias\nSi el caso de uso no conoce el repositorio SQL, alguien más debe unirlos al arrancar la aplicación.\ninyectado Cómo se conectan las piezas\nRepositorioSQL ConfirmarPedido\nRaíz de composición: punto de arranque, en el anillo más externo, donde se\ncrean las implementaciones concretas y se conectan.\nInyección de dependencias: entregar a un objeto lo que necesita desde\n2. crea y le entrega afuera, por ejemplo por su constructor, en lugar de que lo construya él\n1. crea\nel repositorio mismo.\nBeneficio: en producción se entrega el repositorio SQL. En una prueba, uno\nen memoria. El caso de uso no cambia.\nPrecisión: usar un contenedor de inyección de dependencias no garantiza\nRaíz de composición (arranque de la aplicación) fronteras correctas. Lo que importa es hacia dónde apuntan los imports.\nLa raíz de composición conecta implementaciones. El contenedor de inyección es opcional.\nVigilada Mineducación Dependencias 56",
+      "table_text": ""
+    },
+    {
+      "page_num": 57,
+      "text": "Recorrido de una confirmación\nEl recorrido muestra responsabilidades. La coordinación del pago y de Inventario corresponde al caso de uso.\nnúcleo\nControlador\nSolicitud HTTP ConfirmarPedido Pedido PedidoRepository Repositorio SQL Base de datos\nvalida formato y\nllega del portal coordina aplica R1 y R3 contrato del núcleo convierte a filas guarda\nconvierte\nla respuesta regresa y el controlador la adapta a HTTP\nValidar en el borde Proteger en el núcleo\nEl controlador revisa que la solicitud esté bien formada: que los Pedido valida su estado con los datos recibidos. El caso de uso\ncampos existan y tengan el tipo correcto. obtiene las evidencias y coordina concurrencia y transacción,\ncualquiera que sea la entrada.\nVigilada Mineducación Dependencias 57",
+      "table_text": ""
+    },
+    {
+      "page_num": 58,
+      "text": "Pruebas por frontera\nSeparar el núcleo permite probar cada responsabilidad con el tipo de prueba que le corresponde.\nDominio Caso de uso\nVerifica productos y transiciones válidas de Pedido con evidencias Con dobles de puertos, comprueba éxito, pago incierto, reserva\nde reserva y pago, sin infraestructura. vencida y compensación pendiente.\nAdaptador Extremo a extremo\nPrueba SQL y transacciones con el motor usado. Verifica también Comprueba recorridos completos críticos. Su alcance depende del\ncarreras sobre stock, contratos y duplicados. riesgo y del costo de mantenerlas.\nUn doble de prueba reemplaza una dependencia real durante la prueba. Sirve para el núcleo, pero no verifica el adaptador real.\nVigilada Mineducación Dependencias 58",
+      "table_text": ""
+    },
+    {
+      "page_num": 59,
+      "text": "Cuándo conviene Clean Architecture\nSu costo son contratos y traducciones adicionales. Se justifica cuando protege reglas que importan.\nContextos favorables Errores frecuentes\n• Reglas del negocio relevantes y duraderas. • Interfaces que copian una librería y mantienen su\nacoplamiento.\n• Varias formas de entrada o varias tecnologías externas.\n• Capas sin responsabilidad definida. Un caso de uso sencillo\n• Necesidad de probar las reglas sin infraestructura.\npuede ser válido.\n• Tecnología que cambia más rápido que las reglas.\n• Reglas del negocio en controladores o repositorios.\n• Contratos cuyo costo supera el beneficio de un CRUD: crear,\nconsultar, actualizar y eliminar datos.\nSe puede aplicar de forma proporcional: con rigor en Pedidos y de forma simple en Catálogo.\nVigilada Mineducación Dependencias 59",
+      "table_text": ""
+    },
+    {
+      "page_num": 60,
+      "text": "04\nArquitectura Hexagonal\nPuertos y adaptadores: una frontera explícita entre la aplicación y todo lo que la rodea.",
+      "table_text": ""
+    },
+    {
+      "page_num": 61,
+      "text": "Arquitectura Hexagonal\nTambién llamada puertos y adaptadores: la aplicación es un núcleo que conversa con el exterior solo a través de puertos.\nNúcleo\nWeb SQL\nReglas y operaciones de la aplicación. No sabe si la orden llegó por la\nweb, por un mensaje o desde una prueba.\nPuerto\nNúcleo puerto\nreglas y operaciones\nContrato de una interacción de la aplicación. Define operaciones, datos,\nresultados y garantías sin depender del proveedor.\nAdaptador\nPrueba ERP\nPieza que traduce una tecnología concreta al contrato del puerto.\nUn puerto puede expresarse con una interfaz, una función o un protocolo. El hexágono no fija su cantidad.\nVigilada Mineducación Dependencias 61",
+      "table_text": ""
+    },
+    {
+      "page_num": 62,
+      "text": "Puertos y adaptadores en el módulo de Pedidos\nEl mismo núcleo acepta distintos mecanismos de entrada y de salida.\nAdaptadores de entrada Adaptadores de salida\nRepositorio SQL\nPedidoRepository\nControlador HTTP puerto de salida\nEn memoria\nConfirmarPedido\npuerto de entrada\nPrueba automatizada API del módulo Pagos\nAutorizadorPagos\nNúcleo de Pedidos\npuerto de salida\nentidad Pedido y casos de uso Simulador de pagos\nRechazarVencidos\nTarea programada Outbox\npuerto de entrada\nPublicadorEventos\npuerto de salida\nEn memoria\nLas flechas hacia los puertos de salida muestran implementación del contrato. En ejecución, el núcleo llama al adaptador por esepuerto. Se omite el puerto de Inventario.\nLínea continua: producción. Línea punteada: pruebas.\nVigilada Mineducación Dependencias 62",
+      "table_text": ""
+    },
+    {
+      "page_num": 63,
+      "text": "Puertos de entrada y de salida\nSe distinguen por quién inicia la conversación, no por el sentido en que viajan los datos.\nElemento Responsabilidad Ejemplo en Pedidos\nPuerto de entrada Operación que la aplicación ofrece al exterior ConfirmarPedido\nAdaptador de entrada Recibe un estímulo externo, lo traduce e invoca el puerto Controlador HTTP, tarea programada\nPuerto de salida Capacidad que el núcleo necesita del exterior PedidoRepository, PublicadorEventos\nAdaptador de salida Implementa esa capacidad con una tecnología concreta Repositorio SQL, outbox\nLado que conduce (driving) Lado conducido (driven)\nLo que pone a trabajar a la aplicación: usuarios, otros sistemas, pruebas o Lo que la aplicación pone a trabajar: base de datos, broker, pasarela de\nun consumidor de mensajes que inicia un caso de uso. pagos o ERP.\nUn consumidor de eventos es adaptador de entrada y un publicador es adaptador de salida, aunque ambos usen el mismo broker.\nVigilada Mineducación Dependencias 63",
+      "table_text": "Elemento | Responsabilidad | Ejemplo en Pedidos\nPuerto de entrada | Operación que la aplicación ofrece al exterior | ConfirmarPedido\nAdaptador de entrada | Recibe un estímulo externo, lo traduce e invoca el puerto | Controlador HTTP, tarea programada\nPuerto de salida | Capacidad que el núcleo necesita del exterior | PedidoRepository, PublicadorEventos\nAdaptador de salida | Implementa esa capacidad con una tecnología concreta | Repositorio SQL, outbox\n"
+    },
+    {
+      "page_num": 64,
+      "text": "Un puerto, varias implementaciones\nEl núcleo define la conversación una vez. Cada adaptador la cumple con su propia tecnología.\nEn el módulo de Pedidos En el módulo de Pagos\nPublicadorEventos PasarelaDePagos\npuerto puerto\nAdaptador outbox Publicador en memoria Cliente de la pasarela Simulador de pasarela\nproducción pruebas producción pruebas\nCada adaptador conserva sus detalles La raíz de composición elige qué\n1 El núcleo define la conversación. 2 3\ntécnicos. implementación se usa en cada entorno.\nLas implementaciones deben cumplir las mismas garantías del puerto. Un doble en memoria no verifica la entrega real al broker.\nVigilada Mineducación Dependencias 64",
+      "table_text": ""
+    },
+    {
+      "page_num": 65,
+      "text": "Cómo diseñar un buen puerto\nUn puerto expresa las necesidades de la aplicación con datos y resultados propios.\nPuerto con el idioma del ERP Puerto con el idioma del negocio\nEnviarAsientoXML(xml, códigoInternoERP, loteProveedor). El contrato RegistrarFactura(factura): registrada, rechazada o pendiente de\nexpone formatos y códigos específicos del proveedor. Cambiar esos verificación. El adaptador traduce los datos al ERP y diferencia un rechazo\ndetalles afecta al núcleo. de una falta de respuesta.\nCriterios\nPropósito de la operación. Datos que entiende la aplicación. Resultados y errores explícitos. Garantías de idempotencia y consistencia cuando hagan falta. El\npuerto agrupa una interacción útil, sin copiar todos los métodos de una librería.\nUn código contable puede ser del negocio. Lo que se aísla es su representación o significado específico en el proveedor.\nVigilada Mineducación Dependencias 65",
+      "table_text": ""
+    },
+    {
+      "page_num": 66,
+      "text": "Cambiar un adaptador\nUn contrato bien diseñado reduce el impacto de un cambio tecnológico. No lo vuelve gratuito.\nEjemplo: Distribuidora Andina cambia de pasarela de pagos.\nSe conserva Se revisa\n• El caso de uso y las reglas, si sus necesidades siguen iguales. • El adaptador y su traducción de datos.\n• El puerto, si expresa garantías que el nuevo proveedor puede • Códigos de error y tiempos de respuesta del nuevo\ncumplir. proveedor.\n• Las pruebas del núcleo que verifican esas garantías. • Reintentos y protección contra cobros duplicados.\n• Pruebas de integración contra el nuevo proveedor.\nSi el nuevo proveedor cambia la semántica de autorización o sus garantías, también debe revisarse el contrato.\nVigilada Mineducación Dependencias 66",
+      "table_text": ""
+    },
+    {
+      "page_num": 67,
+      "text": "Clean y Hexagonal: relación y diferencias\nDos enfoques compatibles, con el mismo objetivo y énfasis distintos.\nCriterio Clean Architecture Arquitectura Hexagonal\nFrontera entre el núcleo y sus conversaciones con el\nÉnfasis Dirección de las dependencias hacia las políticas\nexterior\nRepresentación Anillos concéntricos Núcleo, puertos y adaptadores\nOrganización interna Distingue entidades y casos de uso No prescribe cómo organizar el núcleo\nObjetivo Aislar las reglas de los detalles Aislar las reglas de los detalles\nLas interfaces de persistencia pueden actuar como\nCombinación Su núcleo puede organizarse con los anillos de Clean\npuertos de salida\nHexagonal organiza las interacciones con el exterior. Clean puede estructurar el núcleo y sus adaptadores. Ambas admiten un monolito.\nVigilada Mineducación Dependencias 67",
+      "table_text": "Criterio | Clean Architecture | Arquitectura Hexagonal\nÉnfasis | Dirección de las dependencias hacia las políticas | Frontera entre el núcleo y sus conversaciones con el\nexterior\nRepresentación | Anillos concéntricos | Núcleo, puertos y adaptadores\nOrganización interna | Distingue entidades y casos de uso | No prescribe cómo organizar el núcleo\nObjetivo | Aislar las reglas de los detalles | Aislar las reglas de los detalles\nCombinación | Las interfaces de persistencia pueden actuar como\npuertos de salida | Su núcleo puede organizarse con los anillos de Clean\n"
+    },
+    {
+      "page_num": 68,
+      "text": "Cuándo convienen los puertos y adaptadores\nResulta útil cuando varias entradas deben compartir reglas o cuando conviene aislar una dependencia externa.\nVarias entradas Colaboradores externos que cambian\nLa web, una tarea programada y los mensajes ejecutan la misma Persistencia, pasarela de pagos o ERP pueden cambiar sin alterar\noperación. las reglas.\nPruebas aisladas Costo aceptado\nDobles de prueba conducen el núcleo o reemplazan lo que este Más contratos, más traducciones y pruebas de integración por cada\nnecesita. adaptador.\nCada puerto debe justificar su contrato. Las pruebas de integración comprueban que el adaptador lo cumple.\nVigilada Mineducación Dependencias 68",
+      "table_text": ""
+    },
+    {
+      "page_num": 69,
+      "text": "Arquitectura integrada de Distribuidora Andina\nMonolito modular con solicitudes para reserva y pago, eventos posteriores a la confirmación y puertos hacia sistemas\nexternos.\nLeyenda\nMonolito modular: una unidad de despliegue\nCatálogo Inventario solicitud\nreservar\nevento\nHTTP adaptador\nFerretería Pasarela de pagos\nPedidos Pagos\ncliente externo\nnúcleo con puertos integración\nautorizar\nexterna\nadaptador\nERP contable\nFacturación\nexterno\nBroker\nPedidos y outbox\nPedidoConfirmado\nNotificaciones\nVigilada Mineducación Integración 69",
+      "table_text": ""
+    },
+    {
+      "page_num": 70,
+      "text": "Justificación de la arquitectura del caso\nCada decisión responde a una condición del caso. Si la condición cambia, la decisión se revisa.\nDespliegue Colaboración Dependencias\nMonolito modular por sus supuestos: un Inventario asegura la reserva y Pagos Puertos y adaptadores aíslan persistencia,\nequipo, publicación conjunta y carga obtiene la autorización antes de confirmar. pasarela y ERP. Los casos de uso\nsimilar. Los límites internos permiten Pedido, reserva y outbox comparten coordinan las operaciones y las entidades\ncontrolar dependencias. Extraer un transacción local. La pasarela queda fuera. protegen su estado. Catálogo puede usar\nservicio requeriría una necesidad de Los eventos activan Facturación y una estructura más simple si sus reglas lo\nautonomía y capacidad operativa Notificaciones, con reintentos e permiten.\ndemostrables. idempotencia.\nAnte un pago incierto, se conserva el estado pendiente y se verifica el resultado. Si falla la confirmación, se gestiona la compensación.\nVigilada Mineducación Integración 70",
+      "table_text": ""
+    },
+    {
+      "page_num": 71,
+      "text": "Registro de decisión de arquitectura (ADR)\nDocumento breve que conserva la decisión, su contexto, las alternativas y las consecuencias.\nTítulo La decisión en una frase.\nPara qué sirve\nEstado Propuesta, aceptada, rechazada o reemplazada.\n• Que quien llegue después entienda por qué el sistema es así.\n• Evitar repetir discusiones ya resueltas.\nContexto Situación y condiciones que obligan a decidir.\n• Saber cuándo una decisión debe revisarse.\nDecisión Lo que se eligió, dicho sin ambigüedad.\nAlternativas Opciones evaluadas y por qué se descartaron. Buenas prácticas\nBeneficios, costos, riesgos y restricciones que • Incluir consecuencias negativas y alternativas consideradas.\nConsecuencias\nintroduce la elección.\n• Vincular la decisión con requisitos y evidencia.\n• Registrar una decisión por ADR. Si cambia una decisión aceptada, crear\nCondición de revisión Qué evidencia haría reconsiderarla.\notro registro y enlazar el que reemplaza.\nEl ADR conserva el razonamiento y la evidencia disponible. Sus resultados deben contrastarse durante la operación.\nVigilada Mineducación Integración 71",
+      "table_text": ""
+    },
+    {
+      "page_num": 72,
+      "text": "ADR del caso: estilo de despliegue\nDecisión de despliegue del caso. Mensajería y dependencias se documentan en otros ADR.\nCampo Contenido\nTítulo Desplegar el portal como monolito modular\nEstado Aceptada\nSeis capacidades de negocio. Un equipo, publicación conjunta y carga similar. Se requiere consistencia en la\nContexto\nconfirmación de pedidos y control de dependencias.\nUna unidad de despliegue, organizada en módulos por capacidad, con contratos públicos y propiedad de datos.\nDecisión\nPermitir transacciones locales compartidas cuando los contratos lo contemplen.\nMicroservicios iniciales: su operación no se justifica por las necesidades actuales. Monolito con límites internos\nAlternativas\ndébiles: aumenta el riesgo de cambios y acceso indebido a datos.\nOperación de una aplicación. Pedido y reserva pueden compartir transacción si usan el mismo recurso y contexto.\nConsecuencias positivas\nLos módulos permiten evaluar extracciones futuras.\nVersiones y escalado conjuntos. Las transacciones compartidas acoplan módulos. Los límites requieren verificación.\nConsecuencias negativas\nLa pasarela externa necesita recuperación y compensación.\nUna capacidad con carga muy superior a las demás, conflictos repetidos al publicar o un nuevo equipo responsable\nCondición de revisión\nde una capacidad.\nVigilada Mineducación Integración 72",
+      "table_text": "Campo | Contenido\nTítulo | Desplegar el portal como monolito modular\nEstado | Aceptada\nContexto | Seis capacidades de negocio. Un equipo, publicación conjunta y carga similar. Se requiere consistencia en la\nconfirmación de pedidos y control de dependencias.\nDecisión | Una unidad de despliegue, organizada en módulos por capacidad, con contratos públicos y propiedad de datos.\nPermitir transacciones locales compartidas cuando los contratos lo contemplen.\nAlternativas | Microservicios iniciales: su operación no se justifica por las necesidades actuales. Monolito con límites internos\ndébiles: aumenta el riesgo de cambios y acceso indebido a datos.\nConsecuencias positivas | Operación de una aplicación. Pedido y reserva pueden compartir transacción si usan el mismo recurso y contexto.\nLos módulos permiten evaluar extracciones futuras.\nConsecuencias negativas | Versiones y escalado conjuntos. Las transacciones compartidas acoplan módulos. Los límites requieren verificación.\nLa pasarela externa necesita recuperación y compensación.\nCondición de revisión | Una capacidad con carga muy superior a las demás, conflictos repetidos al publicar o un nuevo equipo responsable\nde una capacidad.\n"
+    },
+    {
+      "page_num": 73,
+      "text": "Síntesis de las decisiones\nCada dimensión responde una pregunta y exige condiciones de funcionamiento explícitas.\nDespliegue Colaboración\nEl monolito modular publica una aplicación con límites internos. Solicitudes y eventos expresan intenciones distintas. Su transporte\nMicroservicios añade autonomía de despliegue y operación y sus garantías requieren definir espera, fallos, orden e\ndistribuida. idempotencia.\nDependencias Selección\nClean Architecture orienta dependencias hacia las reglas. Hexagonal Cada decisión se justifica con condiciones del contexto, se registra\ndefine puertos entre la aplicación y sus colaboradores externos. con sus costos y se revisa cuando esas condiciones cambian.\nLa solución debe cumplir sus reglas durante la ejecución normal, los cambios concurrentes y la recuperación ante fallos.\nVigilada Mineducación Integración 73",
+      "table_text": ""
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "filename": "Resumen Utility Tree-10.png",
+  "type": "image",
+  "pages": [
+    {
+      "page_num": 1,
+      "text": "10. EJEMPLO - UTILITY TREE CONSOLIDADO\n\nEscenarios de calidad seleccionados\n\nEficiencia\nde desempieño\n\ne ==\n\n(9) Fiabilidad\nO Disponibilidad\n\nO Seguridad\n\nO Confidencialidad\n\n(2+) Mantenibilidad\n\n($) Modificabilidad\n\nCapacidad\nde interacción\n\nInclusividad\n\nComportamiento\nal y\n\na R- > R-02 R-03 R-07 R-08\n95 menor de 2s | | 500 operaciones/s o Máximo 16 95 % completa\nue al A ed ra cl Hot perso ciiiujo\n\n: (Alta, Media) y Galas\n\n(Media, Media) (Media, Media)\n\nFUERA DEL ÁRBOL\nPar= (VN, DA) (5 R-04- Catálogo funcional\n(8) Alta, Media o Baja aerea\n\nR-05 - Catálogo de restricciones\n\n| Prioridad de análisis, no orden de implementación A\n\ncon stakeholders y arquitectos.\n",
+      "table_text": ""
+    }
+  ]
+}

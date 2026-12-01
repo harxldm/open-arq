@@ -1,0 +1,65 @@
+# Uso:
+#   docker compose up -d --build            levanta modelo + API + bot
+#   docker compose logs -f ollama            ver la descarga del modelo (primera vez)
+#   http://localhost:8000/docs               probar la API desde el navegador
+#   docker compose --profile pipeline run --rm pipeline    regenerar Bronze/Silver/dataset
+
+name: open-arq
+
+services:
+  ollama:
+    build: ./ollama
+    environment:
+      MODEL_URL: ${MODEL_URL:-https://github.com/harxldm/open-arq/releases/download/v1.0/arq-qwen25-3b-v1.Q4_K_M.gguf}
+    volumes:
+      - ollama-data:/root/.ollama
+    healthcheck:
+      test: ["CMD-SHELL", "ollama list | grep -q '^arq-experto'"]
+      interval: 10s
+      timeout: 5s
+      retries: 3
+      start_period: 1h        # la primera vez descarga 1,9 GB
+    restart: unless-stopped
+
+  api:
+    build:
+      context: .
+      dockerfile: api/Dockerfile
+    environment:
+      LLM_BASE_URL: http://ollama:11434/v1
+      LLM_MODEL: arq-experto
+    ports:
+      - "127.0.0.1:8000:8000"
+    depends_on:
+      ollama:
+        condition: service_healthy
+    restart: unless-stopped
+
+  bot:
+    build: ./bot
+    env_file:
+      - path: bot/.env          # token y usuarios autorizados (no se sube a GitHub)
+        required: false
+    environment:
+      BACKEND_URL: http://api:8000/ask
+    volumes:
+      - bot-data:/app/data      # feedback.db (votos 👍/👎)
+    depends_on:
+      api:
+        condition: service_healthy
+    restart: on-failure
+
+  pipeline:
+    profiles: ["pipeline"]
+    build:
+      context: .
+      dockerfile: Dockerfile.pipeline
+    environment:
+      FUENTES_DIR: /fuentes
+    volumes:
+      - .:/app
+      - ${FUENTES_DIR:-${HOME}/Downloads}:/fuentes:ro
+
+volumes:
+  ollama-data:
+  bot-data:

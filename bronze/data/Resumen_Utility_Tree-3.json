@@ -1,0 +1,11 @@
+{
+  "filename": "Resumen Utility Tree-3.png",
+  "type": "image",
+  "pages": [
+    {
+      "page_num": 1,
+      "text": "LA 14\n3. ¿QUÉ ENTRA AL ARBOL?\nci? >\n\nREQUISITO FUNCIONAL\n=JE > Y\n\nUTILITY TREE\n\nSe convierte en una hoja priorizable\n\nSS | caráLoGo FUNCIONAL\nR-04 - Generar el reporte mensual = Puede ser driver, pero no es una hoja\nCLASIFICAR\nA ANTES DE\nRESTRICCIÓN <> Á\nPRIORIZAR SY CATALOGO DE RESTRICCIONES\nO | R-05 : Datos y respaldos en -» > == | Puede ser driver, pero no es una hoja\njurisdicción autorizada\nENUNCIADO AMBIGUO >) => VOLVER A ELICITACIÓN\nEl sistema debe ser intuitivo Aclarar, medir y reformular\n\nm | La trazabilidad se conserva desde el requisito hasta su destino\n\nLos catálogos complementarios son una convención didáctica del curso.\n",
+      "table_text": ""
+    }
+  ]
+}

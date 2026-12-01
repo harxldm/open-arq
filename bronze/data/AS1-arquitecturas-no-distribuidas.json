@@ -1,0 +1,406 @@
+{
+  "filename": "AS1-arquitecturas-no-distribuidas.pdf",
+  "type": "pdf",
+  "pages": [
+    {
+      "page_num": 1,
+      "text": "Arquitectura Software\nLaura M. Castro\nlcastro@udc.es D4.15\nwww.madsgroup.org/staff/laura",
+      "table_text": ""
+    },
+    {
+      "page_num": 2,
+      "text": "(2) Modelos y arquitecturas\nde referencia",
+      "table_text": "(2) Modelos y arquitecturas\nde referencia | \n | (2) Modelos y arquitecturas\nde referencia\n"
+    },
+    {
+      "page_num": 3,
+      "text": "(2) Modelos y arquitecturas\nde referencia\n1) Tipos de arquitecturas\na) Arquitecturas no distribuidas\nb) Arquitecturas distribuidas\nc) Otras arquitecturas",
+      "table_text": "(2) Modelos y arquitecturas\nde referencia | \n | (2) Modelos y arquitecturas\nde referencia\n"
+    },
+    {
+      "page_num": 4,
+      "text": "Tipos de arquitecturas\nEl diseño de la arquitectura trata de entender\n●\ncómo organizar globalmente un sistema\nEs el primer paso en el diseño de software\n●\nProduce un modelo de arquitectura que\n●\ndescribe cómo se organiza el sistema (conjunto\nde componentes que se comunican)\nEs el enlace crítico entre la ingeniería de\n●\nrequisitos y el diseño software, ya que identifica\nlos principales componentes en los que se\nestructura un sistema y las relaciones entre ellos",
+      "table_text": "Tipos de arquitecturas | \n | Tipos de arquitecturas\n"
+    },
+    {
+      "page_num": 5,
+      "text": "Tipos de arquitecturas\nIncluso en desarrollo ágil, se reconoce que una\n●\nprimera etapa debe ocuparse de establecer una\narquitectura general para el sistema\nEl desarrollo incremental de una arquitectura no\n●\nsuele tener éxito\n– La refactorización de componentes es habitual\ny relativamente sencilla\n– La refactorización de la arquitectura de un\nsistema es normalmente muy complejo y\ncostoso",
+      "table_text": "Tipos de arquitecturas | \n | Tipos de arquitecturas\n"
+    },
+    {
+      "page_num": 6,
+      "text": "Tipos de arquitecturas\nIdealmente, la especificación de un sistema no\n●\ndebe incluir ninguna información de diseño\n– Esto no es realista, salvo para sistemas muy\npequeños\nSe necesita diseñar la arquitectura para\n●\nestructurar y organizar la especificación",
+      "table_text": "Tipos de arquitecturas | \n | Tipos de arquitecturas\n"
+    },
+    {
+      "page_num": 7,
+      "text": "Tipos de arquitecturas\nPodemos hablar de arquitectura software a dos\n●\nniveles de abstracción:\n– Arquitectura interna, que se ocupa de la\nestructura y organización de programas\nindividuales\n– Arquitectura externa, que estructura y organiza\nvarios sistemas, programas o componentes",
+      "table_text": "Tipos de arquitecturas | \n | Tipos de arquitecturas\n"
+    },
+    {
+      "page_num": 8,
+      "text": "Tipos de arquitecturas\nPodemos hablar de arquitectura software a dos\n●\nniveles de abstracción:\n– Arquitectura interna, que se ocupa de la\nestructura y organización de programas\nindividuales\n– Arquitectura externa, que estructura y organiza\nvarios sistemas, programas o componentes\nllooss mmooddeellooss yy ppaattrroonneess\nqquuee vveerreemmooss\naapplliiccaann mmuucchhaass vveecceess\naa aammbbooss nniivveelleess",
+      "table_text": "Tipos de arquitecturas | \n | Tipos de arquitecturas\n"
+    },
+    {
+      "page_num": 9,
+      "text": "Tipos de arquitecturas\nComo ya sabemos, los componentes de un\n●\nsistema implementan los requisitos\nfuncionales\nLos requisitos no funcionales (disponibilidad,\n●\nflexibilidad al cambio, rendimiento, seguridad,\nfacilidad de prueba, usabilidad...) dependen de\nla arquitectura del sistema, de la manera en\nque los componentes se organizan y comunican",
+      "table_text": "Tipos de arquitecturas | \n | Tipos de arquitecturas\n"
+    },
+    {
+      "page_num": 10,
+      "text": "Tipos de arquitecturas\nLa arquitectura puede:\n●\n– Favorecer la disponibilidad\n– Favorecer el rendimiento\n– Favorecer la seguridad\n– Favorecer los cambios",
+      "table_text": "Tipos de arquitecturas | \n | Tipos de arquitecturas\n"
+    },
+    {
+      "page_num": 11,
+      "text": "Tipos de arquitecturas\nLa arquitectura puede:\n●\n– Para favorecer la disponibilidad, deben\nincluirse componentes redundantes de manera\nque sea posible reemplazarlos y actualizarlos\nsin detener el sistema\n– Favorecer el rendimiento\n– Favorecer la seguridad\n– Favorecer los cambios",
+      "table_text": "Tipos de arquitecturas | \n | Tipos de arquitecturas\n"
+    },
+    {
+      "page_num": 12,
+      "text": "Tipos de arquitecturas\nLa arquitectura puede:\n●\n– Favorecer la disponibilidad\n– Para favorecer el rendimiento, las\noperaciones críticas deben concentrarse en un\nnúmero limitado de componentes, que se\nubiquen preferiblemente en la misma\nlocalización\n– Favorecer la seguridad\n– Favorecer los cambios",
+      "table_text": "Tipos de arquitecturas | \n | Tipos de arquitecturas\n"
+    },
+    {
+      "page_num": 13,
+      "text": "Tipos de arquitecturas\nLa arquitectura puede:\n●\n– Favorecer la disponibilidad\n– Favorecer el rendimiento\n– Para favorecer la seguridad, los elementos a\nproteger (datos, procesos) deberían estar\ndetrás de una serie de barreras según su\ncriticidad\n– Favorecer los cambios",
+      "table_text": "Tipos de arquitecturas | \n | Tipos de arquitecturas\n"
+    },
+    {
+      "page_num": 14,
+      "text": "Tipos de arquitecturas\nLa arquitectura puede:\n●\n– Favorecer la disponibilidad\n– Favorecer el rendimiento\n– Favorecer la seguridad\n– Para favorecer los cambios, los componentes\ndeben ser auto-contenidos, los productores de\ndatos deben separarse de los consumidores,\ndebe evitarse la compartición de estructuras",
+      "table_text": "Tipos de arquitecturas | \n | Tipos de arquitecturas\n"
+    },
+    {
+      "page_num": 15,
+      "text": "Tipos de arquitecturas\nEl diseño de la arquitectura de un sistema es un\n●\nproceso creativo\n– Las actividades a realizar dependen de la\nexperiencia, entorno tecnológico y de negocio\nEs más adecuado pensar en el diseño de la\n●\narquitectura como una serie de decisiones en\nlugar de una secuencia de actividades\nLas decisiones de arquitectura son decisiones\n●\nestructurales que afectan profundamente el\nsistema que se va a desarrollar",
+      "table_text": "Tipos de arquitecturas | \n | Tipos de arquitecturas\n"
+    },
+    {
+      "page_num": 16,
+      "text": "Tipos de arquitecturas\nEl arquitecto/a (según sus influencias sociales,\n●\ntécnicas y de negocio) debe responder:\n– ¿Qué organización es más adecuada para\ngarantizar los requisitos no funcionales?\n– ¿Hay una arquitectura genérica/patrones\nque puedan servir de “plantilla”?\n– ¿Cómo evaluaremos la arquitectura?\n– ¿Cómo documentaremos la arquitectura?",
+      "table_text": "Tipos de arquitecturas | \n | Tipos de arquitecturas\n"
+    },
+    {
+      "page_num": 17,
+      "text": "Tipos de arquitecturas\nEl arquitecto/a (según sus influencias sociales,\n●\ntécnicas y de negocio) debe responder:\n– ¿Qué organización es más adecuada para\ngarantizar los requisitos no funcionales?\n¿Cómo se van a descomponer los\n●\ncomponentes en sub-componentes?\n¿Cómo se van a distribuir físicamente los\n●\ncomponentes del sistema?\n¿Qué estrategia vamos a usar para\n●\ncontrolar/comunicar los componentes?\n– ¿Hay una arquitectura genérica/patrones\nque puedan servir de “plantilla”?\n– ¿Cómo do cumentaremos la arquitectura?",
+      "table_text": "Tipos de arquitecturas | \n | Tipos de arquitecturas\n"
+    },
+    {
+      "page_num": 18,
+      "text": "Arquitectura en capas",
+      "table_text": "Arquitectura en capas | \n | Arquitectura en capas\n"
+    },
+    {
+      "page_num": 19,
+      "text": "Arquitectura en capas\nDescripción Organiza el sistema en capas\nCada capa agrupa funcionalidades\nCada capa inferior proporciona servicios\na la capa superior\nAplicabilidad Construcción de sistemas a partir de\notros ya existentes\nDivisión de responsabilidades por capas\nSe requieren varios niveles de seguridad\nSe quiere dar una visión centrada en la\norganización conceptual del sistema",
+      "table_text": "Arquitectura en capas | \n | Arquitectura en capas\nDescripción | Organiza el sistema en capas\nCada capa agrupa funcionalidades\nCada capa inferior proporciona servicios\na la capa superior\nAplicabilidad | Construcción de sistemas a partir de\notros ya existentes\nDivisión de responsabilidades por capas\nSe requieren varios niveles de seguridad\nSe quiere dar una visión centrada en la\norganización conceptual del sistema\n"
+    },
+    {
+      "page_num": 20,
+      "text": "Arquitectura en capas\nDescripción Organiza el sistema en capas\nCada capa agrupa funcionalidades\nCada capa inferior proporciona servicios\na la capa superior\nVentajas Permite que aislar los cambios a nivel\nde capa, o a capas adyacentes\nPermite sustituir capas completas\nsiempre que se mantenga su interfaz\nPermite introducir redundancia por\nniveles para incrementar la fiabilidad\nPermite fácilmente la portabilidad y el\nsoporte multi-plataforma/protocolo",
+      "table_text": "Arquitectura en capas | \n | Arquitectura en capas\nDescripción | Organiza el sistema en capas\nCada capa agrupa funcionalidades\nCada capa inferior proporciona servicios\na la capa superior\nVentajas | Permite que aislar los cambios a nivel\nde capa, o a capas adyacentes\nPermite sustituir capas completas\nsiempre que se mantenga su interfaz\nPermite introducir redundancia por\nniveles para incrementar la fiabilidad\nPermite fácilmente la portabilidad y el\nsoporte multi-plataforma/protocolo\n"
+    },
+    {
+      "page_num": 21,
+      "text": "Arquitectura en capas\nDescripción Organiza el sistema en capas\nCada capa agrupa funcionalidades\nCada capa inferior proporciona servicios\na la capa superior\nDesventajas Puede ser difícil realizar una división\n“limpia” en capas\nPuede ser necesaria comunicación entre\ncapas no adyacentes\nPuede haber problemas de rendimiento\ndebido a los múltiples niveles que\ndebe atravesar una petición",
+      "table_text": "Arquitectura en capas | \n | Arquitectura en capas\nDescripción | Organiza el sistema en capas\nCada capa agrupa funcionalidades\nCada capa inferior proporciona servicios\na la capa superior\nDesventajas | Puede ser difícil realizar una división\n“limpia” en capas\nPuede ser necesaria comunicación entre\ncapas no adyacentes\nPuede haber problemas de rendimiento\ndebido a los múltiples niveles que\ndebe atravesar una petición\n"
+    },
+    {
+      "page_num": 22,
+      "text": "Arquitectura en capas\nDescripción Organiza el sistema en capas\nCada capa agrupa funcionalidades\nCada capa inferior proporciona servicios\na la capa superior",
+      "table_text": "Arquitectura en capas | \n | Arquitectura en capas\nDescripción | Organiza el sistema en capas\nCada capa agrupa funcionalidades\nCada capa inferior proporciona servicios\na la capa superior\n"
+    },
+    {
+      "page_num": 23,
+      "text": "Arquitectura en capas\nDescripción Organiza el sistema en capas\nCada capa agrupa funcionalidades\nCada capa inferior proporciona servicios\na la capa superior\n¿naturaleza\nde los elementos?",
+      "table_text": "Arquitectura en capas | \n | Arquitectura en capas\nDescripción | Organiza el sistema en capas\nCada capa agrupa funcionalidades\nCada capa inferior proporciona servicios\na la capa superior\n"
+    },
+    {
+      "page_num": 24,
+      "text": "Arquitectura en capas\nDescripción Organiza el sistema en capas\nCada capa agrupa funcionalidades\nCada capa inferior proporciona servicios\na la capa superior\n¿responsabilidades\nde los elementos?",
+      "table_text": "Arquitectura en capas | \n | Arquitectura en capas\nDescripción | Organiza el sistema en capas\nCada capa agrupa funcionalidades\nCada capa inferior proporciona servicios\na la capa superior\n"
+    },
+    {
+      "page_num": 25,
+      "text": "Arquitectura en capas\nDescripción Organiza el sistema en capas\nCada capa agrupa funcionalidades\nCada capa inferior proporciona servicios\na la capa superior\n¿significado de\nlas conexiones?",
+      "table_text": "Arquitectura en capas | \n | Arquitectura en capas\nDescripción | Organiza el sistema en capas\nCada capa agrupa funcionalidades\nCada capa inferior proporciona servicios\na la capa superior\n"
+    },
+    {
+      "page_num": 26,
+      "text": "Arquitectura en capas\nDescripción Organiza el sistema en capas\nCada capa agrupa funcionalidades\nCada capa inferior proporciona servicios\na la capa superior\n¿colocación\nde los elementos?",
+      "table_text": "Arquitectura en capas | \n | Arquitectura en capas\nDescripción | Organiza el sistema en capas\nCada capa agrupa funcionalidades\nCada capa inferior proporciona servicios\na la capa superior\n"
+    },
+    {
+      "page_num": 27,
+      "text": "Arquitectura en capas\nDescripción Organiza el sistema en capas\nCada capa agrupa funcionalidades\nCada capa inferior proporciona servicios\na la capa superior",
+      "table_text": "Arquitectura en capas | \n | Arquitectura en capas\nDescripción | Organiza el sistema en capas\nCada capa agrupa funcionalidades\nCada capa inferior proporciona servicios\na la capa superior\n | \n | \n | \n"
+    },
+    {
+      "page_num": 28,
+      "text": "Arquitectura en capas\nDescripción Organiza el sistema en capas\nCada capa agrupa funcionalidades\nCada capa inferior proporciona servicios\na la capa superior",
+      "table_text": "Arquitectura en capas | \n | Arquitectura en capas\nDescripción | Organiza el sistema en capas\nCada capa agrupa funcionalidades\nCada capa inferior proporciona servicios\na la capa superior\n"
+    },
+    {
+      "page_num": 29,
+      "text": "Arquitectura en capas\nDescripción Organiza el sistema en capas\nCada capa agrupa funcionalidades\nCada capa inferior proporciona servicios\na la capa superior",
+      "table_text": "Arquitectura en capas | \n | Arquitectura en capas\nDescripción | Organiza el sistema en capas\nCada capa agrupa funcionalidades\nCada capa inferior proporciona servicios\na la capa superior\n |  | \n |  | \n |  | \n |  | \n |  | \n |  | \n |  | \n |  | \n |  | \n |  | \n |  | \n |  | \n |  | \n |  | \n |  | \n |  | \n |  | \n |  | \n |  | \n |  | \n |  | \n |  | \n |  | \n |  | \n"
+    },
+    {
+      "page_num": 30,
+      "text": "Arquitectura en capas\nDescripción Organiza el sistema en capas\nCada capa agrupa funcionalidades\nCada capa inferior proporciona servicios\na la capa superior",
+      "table_text": "Arquitectura en capas | \n | Arquitectura en capas\nDescripción | Organiza el sistema en capas\nCada capa agrupa funcionalidades\nCada capa inferior proporciona servicios\na la capa superior\n |  | \n |  | \n |  | \n"
+    },
+    {
+      "page_num": 31,
+      "text": "Arquitectura en capas\nDescripción Organiza el sistema en capas\nCada capa agrupa funcionalidades\nCada capa inferior proporciona servicios\na la capa superior",
+      "table_text": "Arquitectura en capas | \n | Arquitectura en capas\nDescripción | Organiza el sistema en capas\nCada capa agrupa funcionalidades\nCada capa inferior proporciona servicios\na la capa superior\n |  | \n |  | \n |  | \n"
+    },
+    {
+      "page_num": 32,
+      "text": "Arquitectura en capas\nDescripción Organiza el sistema en capas\nCada capa agrupa funcionalidades\nCada capa inferior proporciona servicios\na la capa superior",
+      "table_text": "Arquitectura en capas | \n | Arquitectura en capas\nDescripción | Organiza el sistema en capas\nCada capa agrupa funcionalidades\nCada capa inferior proporciona servicios\na la capa superior\n |  | \n |  | \n |  | \n |  | \n"
+    },
+    {
+      "page_num": 33,
+      "text": "Arquitectura en capas\nDescripción Organiza el sistema en capas\nCada capa agrupa funcionalidades\nCada capa inferior proporciona servicios\na la capa superior",
+      "table_text": "Arquitectura en capas | \n | Arquitectura en capas\nDescripción | Organiza el sistema en capas\nCada capa agrupa funcionalidades\nCada capa inferior proporciona servicios\na la capa superior\n |  | \n |  | \n |  | \n |  | \n"
+    },
+    {
+      "page_num": 34,
+      "text": "",
+      "table_text": ""
+    },
+    {
+      "page_num": 35,
+      "text": "http://dev.mygrid.org.uk/taverna-server/architecture.html\nworkflow\nmanagement\nsystem",
+      "table_text": ""
+    },
+    {
+      "page_num": 36,
+      "text": "",
+      "table_text": ""
+    },
+    {
+      "page_num": 37,
+      "text": "http://docs.oracle.com/cd/E21764_01/core.1111/e10043/underjps.htm\nOracle Platform\nSecurity Services",
+      "table_text": ""
+    },
+    {
+      "page_num": 38,
+      "text": "",
+      "table_text": ""
+    },
+    {
+      "page_num": 39,
+      "text": "https://community.freescale.com/community/the-embedded-beat/blog/20\n10/05/24/android-makes-the-move-to-power-architecture-technology\nAndroid",
+      "table_text": ""
+    },
+    {
+      "page_num": 40,
+      "text": "Arquitectura de repositorio",
+      "table_text": "Arquitectura de repositorio | \n | Arquitectura de repositorio\n"
+    },
+    {
+      "page_num": 41,
+      "text": "Arquitectura de repositorio\nDescripción Organiza el sistema en torno a un\nalmacenamiento de datos centralizado\nEl almacenamiento de datos es accesible\na todos los componentes\nLos componentes no interactúan entre sí\ndirectamente, sino que lo hacen a\ntravés del repositorio de datos\nAplicabilidad Construcción de sistemas que gestionan\ngran cantidad de datos persistentes\nConstrucción de sistemas en los que la\ninserción/modificación/eliminación de\ninformación desencadena acciones\nSe quiere dar una visión centrada en la\ngestión de datos",
+      "table_text": "Arquitectura de repositorio | \n | Arquitectura de repositorio\nDescripción | Organiza el sistema en torno a un\nalmacenamiento de datos centralizado\nEl almacenamiento de datos es accesible\na todos los componentes\nLos componentes no interactúan entre sí\ndirectamente, sino que lo hacen a\ntravés del repositorio de datos\nAplicabilidad | Construcción de sistemas que gestionan\ngran cantidad de datos persistentes\nConstrucción de sistemas en los que la\ninserción/modificación/eliminación de\ninformación desencadena acciones\nSe quiere dar una visión centrada en la\ngestión de datos\n"
+    },
+    {
+      "page_num": 42,
+      "text": "Arquitectura de repositorio\nDescripción Organiza el sistema en torno a un\nalmacenamiento de datos centralizado\nEl almacenamiento de datos es accesible\na todos los componentes\nLos componentes no interactúan entre sí\ndirectamente, sino que lo hacen a\ntravés del repositorio de datos\nAplicabilidad Construcción de sistemas que gestionan\ngran cantidad de datos persistentes\nConstrucción de sistemas en los que la\ninserción/modificación/eliminación de\nproductores/\ninformación desencadena acciones\nconsumidores\nSe quiere dar una visión centrada en la\ngestión de datos",
+      "table_text": "Arquitectura de repositorio | \n | Arquitectura de repositorio\nDescripción | Organiza el sistema en torno a un\nalmacenamiento de datos centralizado\nEl almacenamiento de datos es accesible\na todos los componentes\nLos componentes no interactúan entre sí\ndirectamente, sino que lo hacen a\ntravés del repositorio de datos\nAplicabilidad\nproductores/\nconsumidores | Construcción de sistemas que gestionan\ngran cantidad de datos persistentes\nConstrucción de sistemas en los que la\ninserción/modificación/eliminación de\ninformación desencadena acciones\nSe quiere dar una visión centrada en la\ngestión de datos\n"
+    },
+    {
+      "page_num": 43,
+      "text": "Arquitectura de repositorio\nDescripción Organiza el sistema en torno a un\nalmacenamiento de datos centralizado\nEl almacenamiento de datos es accesible\na todos los componentes\nLos componentes no interactúan entre sí\ndirectamente, sino que lo hacen a\ntravés del repositorio de datos\nVentajas Los componentes pueden ser\ncompletamente independientes\nLos cambios en los datos son\ninmediatamente visibles a los demás\nToda la información se puede gestionar\nuniforme y consistentemente (por\nejemplo, copias de seguridad)",
+      "table_text": "Arquitectura de repositorio | \n | Arquitectura de repositorio\nDescripción | Organiza el sistema en torno a un\nalmacenamiento de datos centralizado\nEl almacenamiento de datos es accesible\na todos los componentes\nLos componentes no interactúan entre sí\ndirectamente, sino que lo hacen a\ntravés del repositorio de datos\nVentajas | Los componentes pueden ser\ncompletamente independientes\nLos cambios en los datos son\ninmediatamente visibles a los demás\nToda la información se puede gestionar\nuniforme y consistentemente (por\nejemplo, copias de seguridad)\n"
+    },
+    {
+      "page_num": 44,
+      "text": "Arquitectura de repositorio\nDescripción Organiza el sistema en torno a un\nalmacenamiento de datos centralizado\nEl almacenamiento de datos es accesible\na todos los componentes\nLos componentes no interactúan entre sí\ndirectamente, sino que lo hacen a\ntravés del repositorio de datos\nVentajas Los componentes pueden ser\ncompletamente independientes\nLos cambios en los datos son\ninmediatamente visibles a los demás\nperfecto\nToda la información se puede gestionar\npara división\nuniforme y consistentemente (por\ndel trabajo\nejemplo, copias de seguridad)",
+      "table_text": "Arquitectura de repositorio | \n | Arquitectura de repositorio\nDescripción | Organiza el sistema en torno a un\nalmacenamiento de datos centralizado\nEl almacenamiento de datos es accesible\na todos los componentes\nLos componentes no interactúan entre sí\ndirectamente, sino que lo hacen a\ntravés del repositorio de datos\nVentajas\nperfecto\npara división\ndel trabajo | Los componentes pueden ser\ncompletamente independientes\nLos cambios en los datos son\ninmediatamente visibles a los demás\nToda la información se puede gestionar\nuniforme y consistentemente (por\nejemplo, copias de seguridad)\n"
+    },
+    {
+      "page_num": 45,
+      "text": "Arquitectura de repositorio\nDescripción Organiza el sistema en torno a un\nalmacenamiento de datos centralizado\nEl almacenamiento de datos es accesible\na todos los componentes\nLos componentes no interactúan entre sí\ndirectamente, sino que lo hacen a\ntravés del repositorio de datos\nVentajas Los componentes pueden ser\ncompletamente independientes\nLos cambios en los datos son\ninmediatamente visibles a los demás\nno hay\nToda la información se puede gestionar\nnecesidad\nde transmitir uniforme y consistentemente (por\ndatos\nejemplo, copias de seguridad)",
+      "table_text": "Arquitectura de repositorio | \n | Arquitectura de repositorio\nDescripción | Organiza el sistema en torno a un\nalmacenamiento de datos centralizado\nEl almacenamiento de datos es accesible\na todos los componentes\nLos componentes no interactúan entre sí\ndirectamente, sino que lo hacen a\ntravés del repositorio de datos\nVentajas\nno hay\nnecesidad\nde transmitir\ndatos | Los componentes pueden ser\ncompletamente independientes\nLos cambios en los datos son\ninmediatamente visibles a los demás\nToda la información se puede gestionar\nuniforme y consistentemente (por\nejemplo, copias de seguridad)\n"
+    },
+    {
+      "page_num": 46,
+      "text": "Arquitectura de repositorio\nDescripción Organiza el sistema en torno a un\nalmacenamiento de datos centralizado\nEl almacenamiento de datos es accesible\na todos los componentes\nLos componentes no interactúan entre sí\ndirectamente, sino que lo hacen a\ntravés del repositorio de datos\nDesventajas El repositorio es un punto único de fallo,\nun problema en el repositorio afecta a\ntodos los componentes\nModelo de datos común\nProblemática distribución del repositorio\nEficiencia crítica de acceso al repositorio",
+      "table_text": "Arquitectura de repositorio | \n | Arquitectura de repositorio\nDescripción | Organiza el sistema en torno a un\nalmacenamiento de datos centralizado\nEl almacenamiento de datos es accesible\na todos los componentes\nLos componentes no interactúan entre sí\ndirectamente, sino que lo hacen a\ntravés del repositorio de datos\nDesventajas | El repositorio es un punto único de fallo,\nun problema en el repositorio afecta a\ntodos los componentes\nModelo de datos común\nProblemática distribución del repositorio\nEficiencia crítica de acceso al repositorio\n"
+    },
+    {
+      "page_num": 47,
+      "text": "Arquitectura de repositorio\nDescripción Organiza el sistema en torno a un almacenamiento\nde datos centralizado\nEl almacenamiento de datos es accesible a todos\nlos componentes\nLos componentes no interactúan entre sí, sino que\nlo hacen a través del repositorio de datos",
+      "table_text": "Arquitectura de repositorio | \n | Arquitectura de repositorio\nDescripción | Organiza el sistema en torno a un almacenamiento\nde datos centralizado\nEl almacenamiento de datos es accesible a todos\nlos componentes\nLos componentes no interactúan entre sí, sino que\nlo hacen a través del repositorio de datos\n"
+    },
+    {
+      "page_num": 48,
+      "text": "",
+      "table_text": ""
+    },
+    {
+      "page_num": 49,
+      "text": "http://www.cmswire.com/cms/enterprise-cms/open-source-h\nippo-cms-70-gets-revamped-core-003822.php\nEnterprise\nContent\nManagement\nSystem",
+      "table_text": ""
+    },
+    {
+      "page_num": 50,
+      "text": "",
+      "table_text": ""
+    },
+    {
+      "page_num": 51,
+      "text": "Clinical\nRepository\nhttp://www.whospital.com/\nStore/SuiteStorepage.aspx\n?SuiteGuid=097ef4a4-3205-\n4f5d-95c3-021c60145aef",
+      "table_text": ""
+    },
+    {
+      "page_num": 52,
+      "text": "",
+      "table_text": ""
+    },
+    {
+      "page_num": 53,
+      "text": "http://starlet.delt\natel.ru/ora$doc/10/\nappdev$101/b10790/x\ndb01int.htm\nORACLE\nXML DB",
+      "table_text": ""
+    },
+    {
+      "page_num": 54,
+      "text": "Arquitectura pipe & filter",
+      "table_text": "Arquitectura pipe & filter | \n | Arquitectura pipe & filter\n"
+    },
+    {
+      "page_num": 55,
+      "text": "Arquitectura pipe & filter\nDescripción Organiza el procesado de los datos en\nun sistema en pasos discretos\nCada paso es realizado por un\ncomponente diferente (filter)\nLos datos fluyen de un componente a\notro (pipe)\nAplicabilidad Construcción de sistemas dedicados al\nprocesado de información, donde la\nentrada se procesa por etapas para\nproducir la salida deseada\nNomenclatura Arquitectura basada en componentes\nArquitectura pipeline",
+      "table_text": "Arquitectura pipe & filter | \n | Arquitectura pipe & filter\nDescripción | Organiza el procesado de los datos en\nun sistema en pasos discretos\nCada paso es realizado por un\ncomponente diferente (filter)\nLos datos fluyen de un componente a\notro (pipe)\nAplicabilidad | Construcción de sistemas dedicados al\nprocesado de información, donde la\nentrada se procesa por etapas para\nproducir la salida deseada\nNomenclatura | Arquitectura basada en componentes\nArquitectura pipeline\n"
+    },
+    {
+      "page_num": 56,
+      "text": "Arquitectura pipe & filter\nDescripción Organiza el procesado de los datos en\nun sistema en pasos discretos\nCada paso es realizado por un\ncomponente diferente (filter)\nLos datos fluyen de un componente a\notro (pipe)\nVentajas Facilidad de comprensión del procesado\nReutilización de componentes\nCorrespondencia con flujos de negocio\nFacilidad de evolución (incorporación de\netapas, sustitución de etapas)\nLos distintos pasos pueden ejecutarse\nsecuencial o concurrentemente",
+      "table_text": "Arquitectura pipe & filter | \n | Arquitectura pipe & filter\nDescripción | Organiza el procesado de los datos en\nun sistema en pasos discretos\nCada paso es realizado por un\ncomponente diferente (filter)\nLos datos fluyen de un componente a\notro (pipe)\nVentajas | Facilidad de comprensión del procesado\nReutilización de componentes\nCorrespondencia con flujos de negocio\nFacilidad de evolución (incorporación de\netapas, sustitución de etapas)\nLos distintos pasos pueden ejecutarse\nsecuencial o concurrentemente\n"
+    },
+    {
+      "page_num": 57,
+      "text": "Arquitectura pipe & filter\nDescripción Organiza el procesado de los datos en\nun sistema en pasos discretos\nCada paso es realizado por un\ncomponente diferente (filter)\nLos datos fluyen de un componente a\notro (pipe)\nVentajas Facilidad de comprensión del procesado\nReutilización de componentes\nCorrespondencia con flujos de negocio\nFacilidad de evolución (incorporación de\nhoy,\netapas, sustitución de etapas)\nmuy frecuente\nLos distintos pasos pueden ejecutarse\nen embebidos\nsecuencial o concurrentemente",
+      "table_text": "Arquitectura pipe & filter | \n | Arquitectura pipe & filter\nDescripción | Organiza el procesado de los datos en\nun sistema en pasos discretos\nCada paso es realizado por un\ncomponente diferente (filter)\nLos datos fluyen de un componente a\notro (pipe)\nVentajas\nhoy,\nmuy frecuente\nen embebidos | Facilidad de comprensión del procesado\nReutilización de componentes\nCorrespondencia con flujos de negocio\nFacilidad de evolución (incorporación de\netapas, sustitución de etapas)\nLos distintos pasos pueden ejecutarse\nsecuencial o concurrentemente\n"
+    },
+    {
+      "page_num": 58,
+      "text": "Arquitectura pipe & filter\nDescripción Organiza el procesado de los datos en\nun sistema en pasos discretos\nCada paso es realizado por un\ncomponente diferente (filter)\nLos datos fluyen de un componente a\notro (pipe)\nDesventajas El formato y modo de transferencia de\nlos datos debe acordarse entre cada\npar de componentes\nPuede ser difícil reusar componentes si\nel formato de datos no es compatible",
+      "table_text": "Arquitectura pipe & filter | \n | Arquitectura pipe & filter\nDescripción | Organiza el procesado de los datos en\nun sistema en pasos discretos\nCada paso es realizado por un\ncomponente diferente (filter)\nLos datos fluyen de un componente a\notro (pipe)\nDesventajas | El formato y modo de transferencia de\nlos datos debe acordarse entre cada\npar de componentes\nPuede ser difícil reusar componentes si\nel formato de datos no es compatible\n"
+    },
+    {
+      "page_num": 59,
+      "text": "Arquitectura pipe & filter\nDescripción Organiza el procesado de los datos en\nun sistema en pasos discretos\nCada paso es realizado por un\ncomponente diferente (filter)\nLos datos fluyen de un componente a\notro (pipe)\nDesventajas El formato y modo de transferencia de\nlos datos debe acordarse entre cada\npar de componentes\nPuede ser difícil reusar componentes si\ncada componente\nel formato de datos no es compatible\nrealiza un procesado\na la entrada y otro\na la salida",
+      "table_text": "Arquitectura pipe & filter | \n | Arquitectura pipe & filter\nDescripción | Organiza el procesado de los datos en\nun sistema en pasos discretos\nCada paso es realizado por un\ncomponente diferente (filter)\nLos datos fluyen de un componente a\notro (pipe)\nDesventajas\ncada componente\nealiza un procesado | El formato y modo de transferencia de\nlos datos debe acordarse entre cada\npar de componentes\nPuede ser difícil reusar componentes si\nel formato de datos no es compatible\n"
+    },
+    {
+      "page_num": 60,
+      "text": "Arquitectura pipe & filter\nDescripción Organiza el procesado de los datos en\nun sistema en pasos discretos\nCada paso es realizado por un\ncomponente diferente (filter)\nLos datos fluyen de un componente a\notro (pipe)\nDesventajas El formato y modo de transferencia de\nlos datos debe acordarse entre cada\npar de componentes\nPuede ser difícil reusar componentes si\npuede suponer\nuna barrera a la el formato de datos no es compatible\neficiencia",
+      "table_text": "Arquitectura pipe & filter | \n | Arquitectura pipe & filter\nDescripción | Organiza el procesado de los datos en\nun sistema en pasos discretos\nCada paso es realizado por un\ncomponente diferente (filter)\nLos datos fluyen de un componente a\notro (pipe)\nDesventajas\npuede suponer\nuna barrera a la | El formato y modo de transferencia de\nlos datos debe acordarse entre cada\npar de componentes\nPuede ser difícil reusar componentes si\nel formato de datos no es compatible\n"
+    },
+    {
+      "page_num": 61,
+      "text": "Arquitectura pipe & filter\nDescripción Organiza el procesado de los datos en\nun sistema en pasos discretos\nCada paso es realizado por un\ncomponente diferente (filter)\nLos datos fluyen de un componente a\notro (pipe)\nDesventajas El formato y modo de transferencia de\nlos datos debe acordarse entre cada\npar de componentes\nPuede ser difícil reusar componentes si\nno es adecuado\npara sistemas el formato de datos no es compatible\ninteractivos",
+      "table_text": "Arquitectura pipe & filter | \n | Arquitectura pipe & filter\nDescripción | Organiza el procesado de los datos en\nun sistema en pasos discretos\nCada paso es realizado por un\ncomponente diferente (filter)\nLos datos fluyen de un componente a\notro (pipe)\nDesventajas\nno es adecuado\npara sistemas | El formato y modo de transferencia de\nlos datos debe acordarse entre cada\npar de componentes\nPuede ser difícil reusar componentes si\nel formato de datos no es compatible\n"
+    },
+    {
+      "page_num": 62,
+      "text": "Arquitectura pipe & filter\nDescripción Organiza el procesado de los datos en\nun sistema en pasos discretos\nCada paso es realizado por un\ncomponente diferente (filter)\nLos datos fluyen de un componente a\notro (pipe)",
+      "table_text": "Arquitectura pipe & filter | \n | Arquitectura pipe & filter\nDescripción | Organiza el procesado de los datos en\nun sistema en pasos discretos\nCada paso es realizado por un\ncomponente diferente (filter)\nLos datos fluyen de un componente a\notro (pipe)\n"
+    },
+    {
+      "page_num": 63,
+      "text": "Arquitectura pipe & filter\nDescripción Organiza el procesado de los datos en\nun sistema en pasos discretos\nCada paso es realizado por un\ncomponente diferente (filter)\nLos datos fluyen de un componente a\notro (pipe)",
+      "table_text": "Arquitectura pipe & filter | \n | Arquitectura pipe & filter\nDescripción | Organiza el procesado de los datos en\nun sistema en pasos discretos\nCada paso es realizado por un\ncomponente diferente (filter)\nLos datos fluyen de un componente a\notro (pipe)\n | \n"
+    },
+    {
+      "page_num": 64,
+      "text": "",
+      "table_text": ""
+    },
+    {
+      "page_num": 65,
+      "text": "http://parc.sourceforge.net/intro.html\npipeline\nframework",
+      "table_text": ""
+    },
+    {
+      "page_num": 66,
+      "text": "",
+      "table_text": ""
+    },
+    {
+      "page_num": 67,
+      "text": "http://nltk.googlecode.com/svn/trunk/doc/book/ch07.html\n#fig-ie-architecture\nNatural\nLanguage\nToolkit",
+      "table_text": ""
+    },
+    {
+      "page_num": 68,
+      "text": "",
+      "table_text": ""
+    },
+    {
+      "page_num": 69,
+      "text": "http://gstreamer.freedesktop.org/data/doc/gstreamer\n/head/manual/html/section-intro-basics-bins.html\nGStreamer",
+      "table_text": ""
+    },
+    {
+      "page_num": 70,
+      "text": "Arquitectura cliente/servidor",
+      "table_text": "Arquitectura cliente/servidor | \n | Arquitectura cliente/servidor\n"
+    },
+    {
+      "page_num": 71,
+      "text": "Arquitectura cliente/servidor\nDescripción Organiza la funcionalidad del sistema en\nservicios, cada uno proporcionado por\nun servidor diferente\nLos clientes son usuarios de los servicios\ny sus servidores correspondientes\nAplicabilidad Construcción de sistemas en los que se\nnecesita acceder a la información\ndesde diferentes perspectivas\nConstrucción de sistemas con carga\nvariable\nNomenclatura Arquitectura orientada a servicios",
+      "table_text": "Arquitectura cliente/servidor | \n | Arquitectura cliente/servidor\nDescripción | Organiza la funcionalidad del sistema en\nservicios, cada uno proporcionado por\nun servidor diferente\nLos clientes son usuarios de los servicios\ny sus servidores correspondientes\nAplicabilidad | Construcción de sistemas en los que se\nnecesita acceder a la información\ndesde diferentes perspectivas\nConstrucción de sistemas con carga\nvariable\nNomenclatura | Arquitectura orientada a servicios\n"
+    },
+    {
+      "page_num": 72,
+      "text": "Arquitectura cliente/servidor\nDescripción Organiza la funcionalidad del sistema en\nservicios, cada uno proporcionado por\nun servidor diferente\nLos clientes son usuarios de los servicios\ny sus servidores correspondientes\nVentajas Los servicios pueden ponerse a\ndisposición de todos/algunos clientes\nLos servidores son independientes\nLos servidores pueden distribuirse\nLos servidores pueden replicarse\nSe potencia la interoperabilidad con el\nuso de protocolos estándar\n(RPC, HTTP)",
+      "table_text": "Arquitectura cliente/servidor | \n | Arquitectura cliente/servidor\nDescripción | Organiza la funcionalidad del sistema en\nservicios, cada uno proporcionado por\nun servidor diferente\nLos clientes son usuarios de los servicios\ny sus servidores correspondientes\nVentajas | Los servicios pueden ponerse a\ndisposición de todos/algunos clientes\nLos servidores son independientes\nLos servidores pueden distribuirse\nLos servidores pueden replicarse\nSe potencia la interoperabilidad con el\nuso de protocolos estándar\n(RPC, HTTP)\n"
+    },
+    {
+      "page_num": 73,
+      "text": "Arquitectura cliente/servidor\nDescripción Organiza la funcionalidad del sistema en\nservicios, cada uno proporcionado por\nun servidor diferente\nLos clientes son usuarios de los servicios\ny sus servidores correspondientes\nDesventajas Cada servidor es un punto único de fallo\nEl rendimiento es difícil de predecir\nporque también depende de la red\nPuede presentar problemas de gestión\nde los diferentes servidores\nLos clientes necesitan una “guía” o\n“directorio”",
+      "table_text": "Arquitectura cliente/servidor | \n | Arquitectura cliente/servidor\nDescripción | Organiza la funcionalidad del sistema en\nservicios, cada uno proporcionado por\nun servidor diferente\nLos clientes son usuarios de los servicios\ny sus servidores correspondientes\nDesventajas | Cada servidor es un punto único de fallo\nEl rendimiento es difícil de predecir\nporque también depende de la red\nPuede presentar problemas de gestión\nde los diferentes servidores\nLos clientes necesitan una “guía” o\n“directorio”\n"
+    },
+    {
+      "page_num": 74,
+      "text": "Arquitectura cliente/servidor\nDescripción Organiza la funcionalidad del sistema en\nservicios, cada uno proporcionado por\nun servidor diferente\nLos clientes son usuarios de los servicios\ny sus servidores correspondientes\nDesventajas Cada servidor es un punto único de fallo\nEl rendimiento es difícil de predecir\nporque también depende de la red\nPuede presentar problemas de gestión\npuede\ndesplegarse en de los diferentes servidores\nuna única Los clientes necesitan una “guía” o\nmáquina\n“directorio”",
+      "table_text": "Arquitectura cliente/servidor | \n | Arquitectura cliente/servidor\nDescripción | Organiza la funcionalidad del sistema en\nservicios, cada uno proporcionado por\nun servidor diferente\nLos clientes son usuarios de los servicios\ny sus servidores correspondientes\nDesventajas\npuede\nesplegarse en\nuna única\nmáquina | Cada servidor es un punto único de fallo\nEl rendimiento es difícil de predecir\nporque también depende de la red\nPuede presentar problemas de gestión\nde los diferentes servidores\nLos clientes necesitan una “guía” o\n“directorio”\n"
+    },
+    {
+      "page_num": 75,
+      "text": "Arquitectura cliente/servidor\nDescripción Organiza la funcionalidad del sistema en\nservicios, cada uno proporcionado por\nun servidor diferente\nLos clientes son usuarios de los servicios\ny sus servidores correspondientes\nDesventajas Cada servidor es un punto único de fallo\nEl rendimiento es difícil de predecir\nporque también depende de la red\nPuede presentar problemas de gestión\nppuueeddee\nddeesspplleeggaarrssee eenn de los diferentes servidores\nuunnaa úúnniiccaa Los clientes necesitan una “guía” o\nmmááqquuiinnaa\n“directorio”",
+      "table_text": "Arquitectura cliente/servidor | \n | Arquitectura cliente/servidor\nDescripción | Organiza la funcionalidad del sistema en\nservicios, cada uno proporcionado por\nun servidor diferente\nLos clientes son usuarios de los servicios\ny sus servidores correspondientes\nDesventajas\nppuueeddee\neesspplleeggaarrssee eenn\nuunnaa úúnniiccaa\nmmááqquuiinnaa | Cada servidor es un punto único de fallo\nEl rendimiento es difícil de predecir\nporque también depende de la red\nPuede presentar problemas de gestión\nde los diferentes servidores\nLos clientes necesitan una “guía” o\n“directorio”\n"
+    },
+    {
+      "page_num": 76,
+      "text": "Arquitectura cliente/servidor\nDescripción Organiza la funcionalidad del sistema en\nservicios, cada uno proporcionado por\nun servidor diferente\nLos clientes son usuarios de los servicios\ny sus servidores correspondientes",
+      "table_text": "Arquitectura cliente/servidor | \n | Arquitectura cliente/servidor\nDescripción | Organiza la funcionalidad del sistema en\nservicios, cada uno proporcionado por\nun servidor diferente\nLos clientes son usuarios de los servicios\ny sus servidores correspondientes\n"
+    },
+    {
+      "page_num": 77,
+      "text": "",
+      "table_text": ""
+    },
+    {
+      "page_num": 78,
+      "text": "http://www.measurlink.com/clientserver.html\nQuality\nManagement\nSystem",
+      "table_text": ""
+    },
+    {
+      "page_num": 79,
+      "text": "",
+      "table_text": ""
+    },
+    {
+      "page_num": 80,
+      "text": "http://www.buraq.com/products/oc-sysarchitecture.shtml\nIndustrial\nAutomation",
+      "table_text": ""
+    }
+  ]
+}

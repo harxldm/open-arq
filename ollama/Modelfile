@@ -1,0 +1,25 @@
+# Modelo ajustado (QLoRA) sobre Qwen2.5-3B-Instruct — experto en arquitectura de software
+# Uso: ollama create arq-experto -f Modelfile   (con el .gguf en la misma carpeta)
+FROM ./arq-qwen25-3b-v1.Q4_K_M.gguf
+
+TEMPLATE """{{- if .Messages }}
+{{- range .Messages }}<|im_start|>{{ .Role }}
+{{ .Content }}<|im_end|>
+{{ end }}<|im_start|>assistant
+{{ else }}
+{{- if .System }}<|im_start|>system
+{{ .System }}<|im_end|>
+{{ end }}{{ if .Prompt }}<|im_start|>user
+{{ .Prompt }}<|im_end|>
+{{ end }}<|im_start|>assistant
+{{ end }}{{ .Response }}{{ if .Response }}<|im_end|>{{ end }}"""
+
+SYSTEM """Eres un experto en arquitectura de software. Respondes en español, de forma clara, precisa y estructurada, explicando conceptos, trade-offs y ejemplos."""
+
+PARAMETER stop "<|im_end|>"
+PARAMETER stop "<|im_start|>"
+PARAMETER temperature 0.3
+PARAMETER top_p 0.9
+PARAMETER repeat_penalty 1.05
+PARAMETER num_ctx 2048
+PARAMETER num_predict 400

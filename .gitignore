@@ -1,0 +1,16 @@
+# Secretos
+.env
+*.pem
+
+# Entornos y caché
+.venv/
+__pycache__/
+*.pyc
+.DS_Store
+
+# Generados (se reconstruyen con: python api/rag.py --build)
+api/data/
+bot/data/
+
+# Modelo: demasiado grande para git; está publicado en GitHub Releases
+*.gguf
