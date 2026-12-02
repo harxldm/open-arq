@@ -140,7 +140,7 @@ Describe **qué** hace el sistema en términos de sus abstracciones principales,
 ### Subsistemas funcionales
 
 ```mermaid
-flowchart LR
+flowchart TB
     subgraph datos["Preparación de datos (offline)"]
         direction TB
         ext["Extracción<br/>(Bronze)"] --> lim["Limpieza y etiquetado<br/>(Silver)"] --> ds["Construcción del dataset"]
@@ -170,7 +170,7 @@ flowchart LR
 
 ```mermaid
 classDiagram
-    direction LR
+    direction TB
 
     class DocumentoBronze {
         +str filename
