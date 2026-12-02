@@ -219,11 +219,11 @@ flowchart TB
 ### 3.3 Contenedor `pipeline` (datos y entrenamiento)
 
 ```mermaid
-flowchart LR
+flowchart TB
     fuentes["<b>Fuentes</b><br/><i>[13 PDF + 9 PNG]</i>"]
 
     subgraph pipeline["pipeline  [Contenedor opcional]"]
-        direction LR
+        direction TB
         orq["<b>pipeline.py + config.py</b><br/><i>[Orquestador]</i>"]
         bronze["<b>bronze/ingest.py</b><br/><i>[Componente]</i><br/>pdfplumber (texto y tablas)<br/>+ OCR Tesseract (spa)"]
         silver["<b>silver/clean.py</b><br/><i>[Componente]</i><br/>Limpia, divide en bloques,<br/>deduplica, filtra ruido, etiqueta"]
