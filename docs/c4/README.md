@@ -9,6 +9,8 @@ Este documento describe la arquitectura de **open-arq** con el [modelo C4](https
 | 3. Componentes | ¿Qué módulos hay dentro de cada contenedor? | [Componentes](#nivel-3--diagramas-de-componentes) |
 | 4. Código | ¿Cómo colaboran las funciones en el caso de uso principal? | [Código](#nivel-4--código-flujo-de-una-pregunta) |
 
+La misma arquitectura descrita con el modelo de vistas 4+1 está en [docs/4+1](../4+1/README.md).
+
 Además se incluyen un [diagrama de despliegue](#diagrama-de-despliegue-aws-ec2) y las [decisiones de arquitectura](#decisiones-de-arquitectura) más importantes.
 
 Los diagramas están escritos en Mermaid, así que GitHub los muestra directamente. La misma arquitectura está modelada también en [Structurizr DSL](workspace.dsl), para generar los diagramas con herramientas C4 (por ejemplo, `docker run -it --rm -p 8080:8080 -v $PWD/docs/c4:/usr/local/structurizr structurizr/lite`).

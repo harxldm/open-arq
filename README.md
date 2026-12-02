@@ -15,7 +15,9 @@ Todo corre en infraestructura propia: no se usa ninguna API externa de IA.
 - **Fine-tuning** le enseña al modelo la *forma*: vocabulario, estructura y estilo de un arquitecto.
 - **RAG** le da el *contenido*: los fragmentos exactos de los libros para cada pregunta.
 
-📐 **Documentación de arquitectura (modelo C4):** [docs/c4](docs/c4/README.md). Incluye contexto, contenedores, componentes, el flujo de una pregunta, el despliegue y las decisiones de arquitectura.
+📐 **Documentación de arquitectura:**
+- [Modelo C4](docs/c4/README.md): contexto, contenedores, componentes, el flujo de una pregunta, el despliegue y las decisiones de arquitectura.
+- [Vistas 4+1](docs/4+1/README.md): escenarios (casos de uso), vista lógica, de procesos, de desarrollo y física.
 
 ---
 
@@ -65,6 +67,7 @@ En CPU cada respuesta tarda entre 30 y 60 segundos; la primera es más lenta por
 | `bot/` | 7. Interfaz | `telegram_bot.py`: memoria de 1 intercambio, `/nuevo`, votos guardados en SQLite |
 | `deploy/` | Producción | Cómo está desplegado en AWS EC2 (el mismo Docker Compose) |
 | `docs/c4/` | Documentación | Arquitectura en modelo C4: diagramas Mermaid y modelo Structurizr DSL |
+| `docs/4+1/` | Documentación | Arquitectura en modelo de vistas 4+1 (Kruchten) |
 
 ---
 
